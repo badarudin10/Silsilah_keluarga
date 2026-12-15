@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Silsilah & Bingkai Foto Keluarga - Ultra HD</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts untuk Beragam Gaya Tipografi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,700;1,400&family=Merriweather:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons & html2canvas -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --canvas-bg: #fdfbf7;
+      --title-color: #78350f;
+      --name-color: #1c1917;
+      --sub-color: #57534e;
+      --line-color: #b45309;
+      --frame-color: #d97706;
+      --frame-width: 4px;
+      --box-w: 140px;
+      --box-h: 168px;
+      --title-font: 'Playfair Display', serif;
+      --body-font: 'Plus Jakarta Sans', sans-serif;
+      --title-size: 32px;
+      --name-size: 14px;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --pattern-opacity: 0.25;
+      --gap-x: 32px;
+      --gap-y: 48px;
+      --couple-gap: 12px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Kanvas Utama */
+    #tree-capture-area {
+      background-color: var(--canvas-bg);
+      position: relative;
+      transition: background-color 0.25s ease;
+    }
+
+    /* Layer Corak / Tekstur Latar Belakang */
+    #pattern-overlay, #portrait-pattern-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--pattern-opacity);
+      z-index: 1;
+      transition: opacity 0.2s ease;
+    }
+
+    .pattern-solid { background-image: none; }
+
+    .pattern-parchment {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(161, 98, 7, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(120, 53, 15, 0.18) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(180, 83, 9, 0.04) 0px, rgba(180, 83, 9, 0.04) 2px, transparent 2px, transparent 8px);
+    }
+
+    .pattern-grid {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(100, 116, 139, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(100, 116, 139, 0.28) 1px, transparent 1px);
+    }
+
+    .pattern-polkadot {
+      background-size: 22px 22px;
+      background-image: radial-gradient(rgba(100, 116, 139, 0.42) 1.6px, transparent 1.6px);
+    }
+
+    .pattern-batik {
+      background-size: 48px 48px;
+      background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2392400e' stroke-width='1.2' stroke-opacity='0.45'%3E%3Ccircle cx='24' cy='24' r='16'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3Cpath d='M24 0v8M24 40v8M0 24h8M40 24h8M7 7l6 6M35 35l6 6M41 7l-6 6M13 35l-6 6'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .pattern-botanical {
+      background-size: 64px 64px;
+      background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2315803d' stroke-width='1.3' stroke-opacity='0.42'%3E%3Cpath d='M16 48c0-14 10-24 24-24 0 14-10 24-24 24z'/%3E%3Cpath d='M16 48L40 24'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3Ccircle cx='14' cy='14' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .pattern-marble {
+      background-image:
+        radial-gradient(ellipse at 15% 30%, rgba(148, 163, 184, 0.35), transparent 55%),
+        radial-gradient(ellipse at 85% 65%, rgba(100, 116, 139, 0.28), transparent 60%),
+        linear-gradient(125deg, transparent 35%, rgba(148, 163, 184, 0.32) 48%, rgba(255, 255, 255, 0.6) 50%, transparent 62%);
+    }
+
+    .pattern-wood {
+      background-size: 100% 24px;
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(120, 53, 15, 0.14) 0px,
+        rgba(120, 53, 15, 0.05) 6px,
+        rgba(69, 26, 3, 0.16) 12px,
+        rgba(146, 64, 14, 0.06) 18px,
+        rgba(120, 53, 15, 0.14) 24px
+      );
+    }
+
+    .pattern-gradient {
+      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(148, 163, 184, 0.22) 50%, rgba(30, 41, 59, 0.18) 100%);
+    }
+
+    /* Tipografi Dinamis */
+    .dyn-title-font {
+      font-family: var(--title-font);
+      color: var(--title-color);
+      font-size: var(--title-size);
+    }
+    .dyn-subtitle-color {
+      font-family: var(--body-font);
+      color: var(--sub-color);
+    }
+    .dyn-name-text {
+      font-family: var(--body-font);
+      color: var(--name-color);
+      font-size: var(--name-size);
+    }
+    .dyn-role-text {
+      font-family: var(--body-font);
+      color: var(--sub-color);
+    }
+
+    /* Kartu Anggota */
+    .member-card {
+      background-color: var(--card-bg);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .member-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Kotak Foto Dinamis */
+    .photo-box {
+      width: var(--box-w);
+      height: var(--box-h);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: width 0.15s ease, height 0.15s ease, border-radius 0.2s ease, box-shadow 0.2s ease;
+      background-color: #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    /* Gaya Bingkai Foto */
+    .frame-classic {
+      border: var(--frame-width) double var(--frame-color);
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14), inset 0 0 0 2px rgba(255,255,255,0.6);
+    }
+    .frame-modern {
+      border: var(--frame-width) solid var(--frame-color);
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    }
+    .frame-wood {
+      border: calc(var(--frame-width) + 2px) ridge var(--frame-color);
+      border-radius: 8px;
+      box-shadow: 0 6px 15px rgba(69, 26, 3, 0.25);
+    }
+    .frame-polaroid {
+      border: var(--frame-width) solid #ffffff;
+      border-bottom-width: calc(var(--frame-width) + 18px);
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+    .frame-circle {
+      border: var(--frame-width) solid var(--frame-color);
+      border-radius: 9999px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.14);
+    }
+    .frame-rounded {
+      border: var(--frame-width) solid var(--frame-color);
+      border-radius: 26px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+    }
+    .frame-borderless {
+      border: 0px solid transparent;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    }
+    .frame-vintage {
+      border: var(--frame-width) dashed var(--frame-color);
+      outline: 3px solid var(--frame-color);
+      outline-offset: 2px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Gaya Bingkai Mewah Mode Studio Foto Pribadi & Keluarga Besar */
+    .pframe-royal-gold {
+      border: 14px ridge #d97706;
+      box-shadow: 0 22px 45px rgba(0,0,0,0.28), inset 0 0 0 4px #fef3c7, inset 0 0 18px rgba(120,53,15,0.45);
+      border-radius: 6px;
+    }
+    .pframe-teak-wood {
+      border: 16px ridge #6b3410;
+      box-shadow: 0 22px 45px rgba(40,18,4,0.34), inset 0 0 0 3px #a16207;
+      border-radius: 8px;
+    }
+    .pframe-gallery-black {
+      border: 14px solid #18181b;
+      box-shadow: 0 20px 42px rgba(0,0,0,0.28), inset 0 0 0 2px #3f3f46;
+      border-radius: 2px;
+    }
+    .pframe-gallery-white {
+      border: 14px solid #ffffff;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.18), inset 0 0 0 2px #e2e8f0;
+      border-radius: 4px;
+    }
+    .pframe-classic-double {
+      border: 12px double #92400e;
+      box-shadow: 0 20px 42px rgba(0,0,0,0.22), inset 0 0 0 3px #fde68a;
+      border-radius: 12px;
+    }
+    .pframe-imperial-silver {
+      border: 14px ridge #94a3b8;
+      box-shadow: 0 20px 42px rgba(15,23,42,0.24), inset 0 0 0 3px #f8fafc;
+      border-radius: 6px;
+    }
+    .pframe-vintage-brass {
+      border: 12px groove #b45309;
+      outline: 3px solid #78350f;
+      outline-offset: 3px;
+      box-shadow: 0 20px 42px rgba(0,0,0,0.25);
+      border-radius: 14px;
+    }
+    .pframe-frameless-canvas {
+      border: 0px solid transparent;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.26);
+      border-radius: 16px;
+    }
+
+    /* Filter Foto Studio */
+    .filter-original { filter: none; }
+    .filter-warm { filter: contrast(1.05) saturate(1.16) sepia(0.14) brightness(1.03); }
+    .filter-bw { filter: grayscale(1) contrast(1.18) brightness(1.02); }
+    .filter-vintage { filter: sepia(0.32) contrast(1.08) brightness(0.98) saturate(0.9); }
+    .filter-crisp { filter: contrast(1.12) saturate(1.12) brightness(1.04); }
+
+    /* Garis Penghubung */
+    .connector-line-border {
+      border-color: var(--line-color);
+    }
+
+    /* Teks Editable */
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.15s ease;
+    }
+    [contenteditable="true"]:hover {
+      background-color: rgba(148, 163, 184, 0.18);
+    }
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.92);
+      color: #0f172a !important;
+      box-shadow: 0 0 0 2px #2563eb;
+      padding: 0 4px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Mode Cetak / PDF Bawaan Browser */
+    @media print {
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      #workspace-wrapper {
+        padding: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      #zoom-stage { transform: scale(1) !important; }
+      #tree-capture-area, #portrait-capture-area {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 auto !important;
+        border-radius: 0 !important;
+      }
+      @page {
+        size: auto;
+        margin: 6mm;
+      }
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+  <!-- Input File Tersembunyi (Untuk Silsilah & Mode Studio Foto) -->
+  <input type="file" id="hidden-photo-input" accept="image/*" class="hidden" />
+  <input type="file" id="portrait-photo-input" accept="image/*" class="hidden" />
+  <input type="file" id="landing-demo-photo-input" accept="image/*" onchange="handleLandingDemoFileChange(event)" class="sr-only" />
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN AWAL: FORM DAFTAR/LOGIN + UJI COBA LANGSUNG TEMPLATE KOSONG   -->
+  <!-- ===================================================================== -->
+  <section id="landing-auth-screen" class="no-print fixed inset-0 z-50 bg-gradient-to-br from-stone-950 via-stone-900 to-amber-950 overflow-y-auto flex items-center justify-center p-3 sm:p-6 lg:p-8">
+    <!-- Dekorasi Cahaya Latar Belakang -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl"></div>
+      <div class="absolute -bottom-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-emerald-500/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center my-auto">
+      
+      <!-- KOLOM KIRI (4 KOLOM): KARTU FORM DAFTAR / MASUK AKUN -->
+      <div class="lg:col-span-4 bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/20 overflow-hidden">
+        <!-- Header Kartu Form -->
+        <div class="bg-gradient-to-r from-amber-600 via-amber-700 to-stone-900 px-6 py-5 text-white">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center border border-white/20 shrink-0">
+              <i data-lucide="crown" class="w-5 h-5 text-amber-200"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-200 block">Studio Warisan Keluarga</span>
+              <h1 id="landing-form-heading" class="text-lg font-bold leading-tight">Daftar Akun Studio</h1>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4">
+          <!-- Tab Switcher Daftar / Masuk -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200">
+            <button type="button" onclick="switchLandingAuthTab('register')" id="landing-tab-register"
+              class="py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition cursor-pointer">
+              Daftar Akun
+            </button>
+            <button type="button" onclick="switchLandingAuthTab('login')" id="landing-tab-login"
+              class="py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Masuk (Login)
+            </button>
+          </div>
+
+          <!-- Form Username, Email, Password -->
+          <form id="landing-auth-form" onsubmit="submitLandingAuth(event)" class="space-y-3.5 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Username</label>
+              <div class="relative">
+                <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="landing-username" required minlength="3" placeholder="Nama pengguna Anda"
+                  class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Email</label>
+              <div class="relative">
+                <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="email" id="landing-email" required placeholder="nama@email.com"
+                  class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Password</label>
+              <div class="relative">
+                <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="password" id="landing-password" required minlength="4" placeholder="Minimal 4 karakter"
+                  class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none transition" />
+                <button type="button" onclick="toggleLandingPwd()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700" title="Tampilkan Password">
+                  <i data-lucide="eye" id="landing-eye-icon" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="landing-auth-error" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-medium"></div>
+
+            <button type="submit"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold text-xs shadow-lg shadow-amber-900/20 flex items-center justify-center gap-2 transition cursor-pointer">
+              <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+              <span id="landing-submit-label">Daftar & Buka Studio Silsilah</span>
+            </button>
+          </form>
+
+          <!-- Sorotan Fitur -->
+          <div class="bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3 space-y-1.5 text-[11px] text-amber-950">
+            <div class="font-bold flex items-center gap-1.5 text-amber-800">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>2 Studio Lengkap Dalam 1 Akun:</span>
+            </div>
+            <ul class="space-y-1 text-[11px] text-stone-700 pl-1">
+              <li>• <strong>Pohon Silsilah Keluarga</strong> (Generasi tanpa batas)</li>
+              <li>• <strong>Studio Foto Pribadi & Keluarga Besar</strong> (Bingkai mewah + plakat nama kustom)</li>
+              <li>• <strong>Cetak Ultra-HD 300 DPI</strong> (Anti pecah untuk pigura besar)</li>
+            </ul>
+          </div>
+
+          <!-- Opsi Cepat Masuk Demo -->
+          <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
+            <span class="text-slate-500">Ingin lihat editor dulu?</span>
+            <button type="button" onclick="enterDemoAccount()" class="font-bold text-amber-700 hover:text-amber-800 underline underline-offset-2 cursor-pointer">
+              Masuk Akun Demo →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN (8 KOLOM): UJI COBA LANGSUNG TEMPLATE SILSILAH KOSONG (4 GENERASI) -->
+      <div class="lg:col-span-8 space-y-3 w-full">
+        <!-- Header Uji Coba + Pemilih Gaya & Tombol Kosongkan Semua -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-200 text-[11px] font-bold flex items-center gap-1.5">
+              <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Uji Coba Langsung: Klik Kotak Foto untuk Unggah & Klik Teks untuk Edit</span>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Tombol Ganti Gaya Pratinjau -->
+            <div class="flex items-center gap-1 bg-white/10 backdrop-blur-md p-1 rounded-xl border border-white/15">
+              <button type="button" onclick="switchAiShowcase('keraton')" data-ai-style="keraton"
+                class="ai-style-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 text-stone-950 shadow-xs transition cursor-pointer">
+                Klasik Keraton Emas
+              </button>
+              <button type="button" onclick="switchAiShowcase('modern')" data-ai-style="modern"
+                class="ai-style-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-stone-200 hover:bg-white/10 transition cursor-pointer">
+                Modern Studio
+              </button>
+              <button type="button" onclick="switchAiShowcase('vintage')" data-ai-style="vintage"
+                class="ai-style-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-stone-200 hover:bg-white/10 transition cursor-pointer">
+                Vintage Warisan
+              </button>
+            </div>
+
+            <!-- Tombol Kosongkan Semua -->
+            <button type="button" onclick="resetLandingDemo()" title="Kosongkan Semua Kotak Uji Coba"
+              class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/30 border border-white/15 text-stone-200 hover:text-white text-[11px] font-semibold flex items-center gap-1 transition cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Kosongkan Semua</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bingkai Template Silsilah Kosong Interaktif 4 Generasi -->
+        <div id="ai-showcase-card" class="rounded-3xl p-4 sm:p-6 shadow-2xl border-2 border-amber-500/40 relative overflow-hidden transition-all duration-300"
+          style="background-color: #fdf8ee;">
+          <div id="ai-showcase-pattern" class="absolute inset-0 opacity-25 pointer-events-none pattern-parchment"></div>
+
+          <div class="relative z-10 flex flex-col items-center w-full">
+            <!-- Judul Poster Dapat Diedit Langsung -->
+            <div class="text-center mb-4">
+              <span id="ai-sc-sub" class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-amber-800/85 block">
+                Template Kosong Interaktif • Otomatis Tersimpan ke Studio Editor
+              </span>
+              <h2 id="ai-sc-title" contenteditable="true" oninput="updateLandingDemoTitle(this.innerText)"
+                class="text-lg sm:text-2xl font-bold text-amber-950 mt-0.5 px-2 rounded-lg" style="font-family: 'Playfair Display', serif;">
+                Silsilah Keluarga Besar Anda
+              </h2>
+            </div>
+
+            <!-- Diagram 4 Generasi dengan Garis Penghubung SVG Presisi -->
+            <div id="ldemo-diagram-wrapper" class="relative w-full flex flex-col items-center gap-5 sm:gap-6">
+              <svg id="ldemo-connectors-svg" style="pointer-events: none; z-index: 1;" class="absolute inset-0 w-full h-full pointer-events-none z-[1] overflow-visible"></svg>
+
+              <!-- BARIS 1: KAKEK & NENEK -->
+              <div style="position: relative; z-index: 10;" class="relative z-10 flex items-center justify-center gap-2 sm:gap-4">
+                <div id="ldemo-card-kakek" class="ldemo-unit-node ai-node-card bg-white/95 rounded-2xl p-2 shadow-md border border-amber-300/80 flex flex-col items-center w-[104px] sm:w-28"></div>
+
+                <div class="w-5 h-5 rounded-full bg-amber-100 border border-amber-500 text-amber-700 flex items-center justify-center shadow-2xs shrink-0">
+                  <i data-lucide="heart" class="w-2.5 h-2.5 fill-current"></i>
+                </div>
+
+                <div id="ldemo-card-nenek" class="ldemo-unit-node ai-node-card bg-white/95 rounded-2xl p-2 shadow-md border border-amber-300/80 flex flex-col items-center w-[104px] sm:w-28"></div>
+              </div>
+
+              <!-- BARIS 2: AYAH & IBU -->
+              <div style="position: relative; z-index: 10;" class="relative z-10 flex items-center justify-center gap-2 sm:gap-4">
+                <div id="ldemo-card-ayah" class="ldemo-unit-node ai-node-card bg-white/95 rounded-2xl p-2 shadow-md border border-amber-300/80 flex flex-col items-center w-[104px] sm:w-28"></div>
+
+                <div class="w-5 h-5 rounded-full bg-amber-100 border border-amber-500 text-amber-700 flex items-center justify-center shadow-2xs shrink-0">
+                  <i data-lucide="heart" class="w-2.5 h-2.5 fill-current"></i>
+                </div>
+
+                <div id="ldemo-card-ibu" class="ldemo-unit-node ai-node-card bg-white/95 rounded-2xl p-2 shadow-md border border-amber-300/80 flex flex-col items-center w-[104px] sm:w-28"></div>
+              </div>
+
+              <!-- BARIS 3: PUTRA & MENANTU -->
+              <div style="position: relative; z-index: 10;" class="relative z-10 flex items-center justify-center gap-2 sm:gap-4">
+                <div id="ldemo-card-putra" class="ldemo-unit-node ai-node-card bg-white/95 rounded-2xl p-2 shadow-md border border-amber-300/80 flex flex-col items-center w-[104px] sm:w-28"></div>
+
+                <div class="w-5 h-5 rounded-full bg-amber-100 border border-amber-500 text-amber-700 flex items-center justify-center shadow-2xs shrink-0">
+                  <i data-lucide="heart" class="w-2.5 h-2.5 fill-current"></i>
+                </div>
+
+                <div id="ldemo-card-istri" class="ldemo-unit-node ai-node-card bg-white/95 rounded-2xl p-2 shadow-md border border-amber-300/80 flex flex-col items-center w-[104px] sm:w-28"></div>
+              </div>
+
+              <!-- BARIS 4: 3 CUCU -->
+              <div style="position: relative; z-index: 10;" class="relative z-10 grid grid-cols-3 gap-2 sm:gap-4 w-full max-w-md">
+                <div id="ldemo-card-cucu1" class="ldemo-cucu-node ai-node-card bg-white/95 rounded-2xl p-1.5 sm:p-2 shadow-sm border border-amber-300/75 flex flex-col items-center"></div>
+                <div id="ldemo-card-cucu2" class="ldemo-cucu-node ai-node-card bg-white/95 rounded-2xl p-1.5 sm:p-2 shadow-sm border border-amber-300/75 flex flex-col items-center"></div>
+                <div id="ldemo-card-cucu3" class="ldemo-cucu-node ai-node-card bg-white/95 rounded-2xl p-1.5 sm:p-2 shadow-sm border border-amber-300/75 flex flex-col items-center"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVBAR STUDIO UTAMA (MODE SWITCHER: SILSILAH vs BINGKAI FOTO)     -->
+  <!-- ===================================================================== -->
+  <header class="no-print bg-white border-b border-slate-200 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 z-30 shrink-0 shadow-xs">
+    <div class="flex items-center gap-2.5">
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700" title="Buka Panel Kustomisasi">
+        <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+      </button>
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-white flex items-center justify-center shadow-sm">
+        <i data-lucide="crown" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <h1 class="font-bold text-slate-800 text-sm sm:text-base leading-tight">Studio Warisan Keluarga</h1>
+        <p class="text-[11px] text-slate-500 hidden xl:block">Pohon Silsilah & Bingkai Foto Pribadi / Keluarga Besar Ultra-HD</p>
+      </div>
+    </div>
+
+    <!-- SWITCHER MODE STUDIO UTAMA -->
+    <div class="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200 shadow-inner">
+      <button type="button" onclick="switchStudioMode('tree')" id="mode-btn-tree"
+        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-amber-800 shadow-xs flex items-center gap-1.5 transition cursor-pointer">
+        <i data-lucide="network" class="w-3.5 h-3.5 text-amber-600"></i>
+        <span>Pohon Silsilah</span>
+      </button>
+      <button type="button" onclick="switchStudioMode('portrait')" id="mode-btn-portrait"
+        class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition cursor-pointer">
+        <i data-lucide="frame" class="w-3.5 h-3.5 text-emerald-600"></i>
+        <span>Foto Pribadi & Keluarga Besar</span>
+      </button>
+    </div>
+
+    <!-- Kontrol Zoom & Aksi Ekspor -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <!-- Kontrol Zoom Kanvas -->
+      <div class="hidden md:flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
+        <button onclick="changeZoom(-0.1)" class="p-1.5 rounded-lg hover:bg-white text-slate-600" title="Perkecil Tampilan">
+          <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
+        </button>
+        <span id="zoom-label" class="text-xs font-semibold text-slate-700 px-2 min-w-[46px] text-center">100%</span>
+        <button onclick="changeZoom(0.1)" class="p-1.5 rounded-lg hover:bg-white text-slate-600" title="Perbesar Tampilan">
+          <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <!-- Tombol Utama Ekspor & Cetak Ultra-HD -->
+      <button onclick="handleExportAccess()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-sm flex items-center gap-1.5 transition cursor-pointer">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span>Ekspor & Cetak HD</span>
+      </button>
+
+      <!-- Status Akun Pengguna / Tombol Login -->
+      <div id="header-auth-area" class="flex items-center gap-1.5">
+        <button onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white shadow-xs flex items-center gap-1.5 transition">
+          <i data-lucide="user-circle" class="w-4 h-4 text-amber-400"></i>
+          <span>Masuk / Daftar</span>
+        </button>
+      </div>
+
+      <button onclick="openResetModal()" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition" title="Reset Semua Pengaturan">
+        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Layout: Sidebar Kiri + Kanvas Kanan -->
+  <div class="flex-1 flex overflow-hidden relative">
+
+    <!-- Backdrop Mobile Drawer -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="no-print fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+    <!-- =================================================================== -->
+    <!-- SIDEBAR KUSTOMISASI (BERISI PANEL MODE SILSILAH & PANEL MODE FOTO)  -->
+    <!-- =================================================================== -->
+    <aside id="customizer-sidebar" class="no-print fixed lg:static inset-y-0 left-0 z-40 w-80 sm:w-[356px] bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shadow-xl lg:shadow-none shrink-0">
+      
+      <!-- WRAPPER SIDEBAR MODE 1: POHON SILSILAH -->
+      <div id="sidebar-tree-mode" class="flex-1 flex flex-col overflow-hidden">
+        <!-- Tab Navigasi Panel (5 Tab) -->
+        <div class="p-2 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-1">
+          <div class="grid grid-cols-5 gap-1 w-full">
+            <button onclick="switchTab('tab-layout')" class="tab-btn active-tab py-2 px-0.5 rounded-lg text-[10px] font-bold flex flex-col items-center gap-1 bg-white text-amber-700 shadow-xs border border-slate-200" data-tab="tab-layout">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              <span>Posisi</span>
+            </button>
+            <button onclick="switchTab('tab-frame')" class="tab-btn py-2 px-0.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-1 text-slate-600 hover:bg-white/70" data-tab="tab-frame">
+              <i data-lucide="frame" class="w-4 h-4"></i>
+              <span>Bingkai</span>
+            </button>
+            <button onclick="switchTab('tab-bg')" class="tab-btn py-2 px-0.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-1 text-slate-600 hover:bg-white/70" data-tab="tab-bg">
+              <i data-lucide="palette" class="w-4 h-4"></i>
+              <span>Latar</span>
+            </button>
+            <button onclick="switchTab('tab-text')" class="tab-btn py-2 px-0.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-1 text-slate-600 hover:bg-white/70" data-tab="tab-text">
+              <i data-lucide="type" class="w-4 h-4"></i>
+              <span>Huruf</span>
+            </button>
+            <button onclick="switchTab('tab-gen')" class="tab-btn py-2 px-0.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-1 text-slate-600 hover:bg-white/70" data-tab="tab-gen">
+              <i data-lucide="git-fork" class="w-4 h-4"></i>
+              <span>Generasi</span>
+            </button>
+          </div>
+          <button onclick="toggleSidebar()" class="lg:hidden p-1.5 text-slate-500 hover:text-slate-800">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Konten Tab Scrollable Mode Silsilah -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-5 text-xs">
+
+          <!-- TAB 1: PENGATURAN POSISI & JARAK KOTAK FRAME -->
+          <div id="tab-layout" class="tab-content space-y-5">
+            <div class="space-y-2">
+              <label class="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="compass" class="w-4 h-4 text-amber-600"></i>
+                <span>Arah Alur Silsilah (Orientasi)</span>
+              </label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="updateLayout('treeDirection', 'vertical')" data-layout-dir="vertical"
+                  class="layout-dir-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-amber-500 flex flex-col items-center gap-1.5 text-center transition">
+                  <i data-lucide="arrow-down-wide-narrow" class="w-5 h-5 text-amber-600"></i>
+                  <span class="font-bold text-[11px]">Vertikal</span>
+                  <span class="text-[10px] text-slate-500 leading-tight">Atas ke Bawah</span>
+                </button>
+                <button onclick="updateLayout('treeDirection', 'horizontal')" data-layout-dir="horizontal"
+                  class="layout-dir-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-amber-500 flex flex-col items-center gap-1.5 text-center transition">
+                  <i data-lucide="arrow-right-from-line" class="w-5 h-5 text-amber-600"></i>
+                  <span class="font-bold text-[11px]">Horizontal</span>
+                  <span class="text-[10px] text-slate-500 leading-tight">Kiri ke Kanan</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="columns-3" class="w-4 h-4 text-amber-600"></i>
+                <span>Susunan Kotak Per Generasi</span>
+              </label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="updateLayout('unitFlow', 'row')" data-unit-flow="row"
+                  class="unit-flow-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-amber-500 font-semibold text-[11px] flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="grip-horizontal" class="w-4 h-4 text-amber-600"></i>
+                  <span>Sejajar Horizontal</span>
+                </button>
+                <button onclick="updateLayout('unitFlow', 'column')" data-unit-flow="column"
+                  class="unit-flow-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-amber-500 font-semibold text-[11px] flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="grip-vertical" class="w-4 h-4 text-amber-600"></i>
+                  <span>Menumpuk Vertikal</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="font-bold text-slate-800 text-xs uppercase tracking-wider block">Perataan Posisi Kotak</label>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button onclick="updateLayout('unitAlign', 'center')" data-unit-align="center"
+                  class="unit-align-btn py-2 px-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-amber-500 font-semibold text-[11px] flex items-center justify-center gap-1 transition">
+                  <i data-lucide="align-center" class="w-3.5 h-3.5"></i>
+                  <span>Tengah</span>
+                </button>
+                <button onclick="updateLayout('unitAlign', 'start')" data-unit-align="start"
+                  class="unit-align-btn py-2 px-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-amber-500 font-semibold text-[11px] flex items-center justify-center gap-1 transition">
+                  <i data-lucide="align-start-vertical" class="w-3.5 h-3.5"></i>
+                  <span>Rata Awal</span>
+                </button>
+                <button onclick="updateLayout('unitAlign', 'between')" data-unit-align="between"
+                  class="unit-align-btn py-2 px-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-amber-500 font-semibold text-[11px] flex items-center justify-center gap-1 transition">
+                  <i data-lucide="align-horizontal-space-between" class="w-3.5 h-3.5"></i>
+                  <span>Merata</span>
+                </button>
+              </div>
+            </div>
+
+            <hr class="border-slate-100" />
+
+            <div class="space-y-3.5 bg-amber-50/70 p-3.5 rounded-xl border border-amber-200/80">
+              <div class="flex items-center gap-1.5 text-amber-900 font-bold text-xs uppercase tracking-wider">
+                <i data-lucide="move-horizontal" class="w-4 h-4 text-amber-600"></i>
+                <span>Pengaturan Jarak Kotak Frame</span>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="font-semibold text-slate-700">Jarak Horizontal Antar Kotak</label>
+                  <span id="val-gap-x" class="font-bold text-amber-700">32px</span>
+                </div>
+                <input type="range" id="input-gap-x" min="10" max="120" value="32" oninput="updateLayout('gapX', this.value)" class="w-full accent-amber-600 cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="font-semibold text-slate-700">Jarak Vertikal Antar Generasi</label>
+                  <span id="val-gap-y" class="font-bold text-amber-700">48px</span>
+                </div>
+                <input type="range" id="input-gap-y" min="20" max="140" value="48" oninput="updateLayout('gapY', this.value)" class="w-full accent-amber-600 cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="font-semibold text-slate-700">Jarak Antar Pasangan</label>
+                  <span id="val-couple-gap" class="font-bold text-amber-700">12px</span>
+                </div>
+                <input type="range" id="input-couple-gap" min="4" max="40" value="12" oninput="updateLayout('coupleGap', this.value)" class="w-full accent-amber-600 cursor-pointer" />
+              </div>
+            </div>
+
+            <div>
+              <span class="text-[11px] font-bold text-slate-700 block mb-1.5">Preset Tata Letak Cepat:</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="applyLayoutPreset('classic-vertical')" class="py-2 px-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700 text-left flex items-center gap-1.5">
+                  <i data-lucide="network" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                  <span>Pohon Klasik Vertikal</span>
+                </button>
+                <button onclick="applyLayoutPreset('wide-horizontal')" class="py-2 px-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700 text-left flex items-center gap-1.5">
+                  <i data-lucide="git-merge" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                  <span>Bagan Horizontal Lebar</span>
+                </button>
+                <button onclick="applyLayoutPreset('compact-single')" class="py-2 px-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700 text-left flex items-center gap-1.5">
+                  <i data-lucide="rows-3" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
+                  <span>Silsilah Tunggal Rapi</span>
+                </button>
+                <button onclick="applyLayoutPreset('spacious-wall')" class="py-2 px-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700 text-left flex items-center gap-1.5">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-purple-600 shrink-0"></i>
+                  <span>Poster Dinding Lega</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: GAYA BINGKAI & UKURAN KOTAK FOTO -->
+          <div id="tab-frame" class="tab-content hidden space-y-5">
+            <div>
+              <label class="font-bold text-slate-800 text-xs uppercase tracking-wider block mb-2">Model Bingkai Foto</label>
+              <div class="grid grid-cols-2 gap-2" id="frame-styles-grid"></div>
+            </div>
+
+            <hr class="border-slate-100" />
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="font-bold text-slate-800 text-xs uppercase tracking-wider">Warna Bingkai</label>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="updateStyle('frameColor', '#d97706')" class="w-5 h-5 rounded-full bg-amber-600 border border-slate-300" title="Emas"></button>
+                  <button onclick="updateStyle('frameColor', '#78350f')" class="w-5 h-5 rounded-full bg-amber-900 border border-slate-300" title="Cokelat Kayu"></button>
+                  <button onclick="updateStyle('frameColor', '#1e293b')" class="w-5 h-5 rounded-full bg-slate-800 border border-slate-300" title="Hitam"></button>
+                  <button onclick="updateStyle('frameColor', '#ffffff')" class="w-5 h-5 rounded-full bg-white border border-slate-300" title="Putih"></button>
+                  <input type="color" id="input-frame-color" oninput="updateStyle('frameColor', this.value)" class="w-6 h-6 rounded cursor-pointer border border-slate-300" />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="font-semibold text-slate-700">Ketebalan Bingkai</label>
+                  <span id="val-frame-width" class="font-bold text-amber-700">4px</span>
+                </div>
+                <input type="range" id="input-frame-width" min="0" max="14" value="4" oninput="updateStyle('frameWidth', this.value)" class="w-full accent-amber-600 cursor-pointer" />
+              </div>
+            </div>
+
+            <hr class="border-slate-100" />
+
+            <div class="space-y-3 bg-amber-50/70 p-3 rounded-xl border border-amber-200/80">
+              <div class="flex items-center gap-1.5 text-amber-900 font-bold text-xs uppercase tracking-wider">
+                <i data-lucide="scaling" class="w-4 h-4 text-amber-600"></i>
+                <span>Ukuran Kotak Bingkai Foto</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-slate-700 block mb-1.5">Rasio Cepat:</span>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button onclick="applyBoxPreset(145, 145)" class="py-1.5 px-1 bg-white hover:bg-amber-100 border border-amber-200 rounded-lg text-[11px] font-semibold text-slate-700">1:1 Kotak</button>
+                  <button onclick="applyBoxPreset(135, 180)" class="py-1.5 px-1 bg-white hover:bg-amber-100 border border-amber-200 rounded-lg text-[11px] font-semibold text-slate-700">3:4 Foto</button>
+                  <button onclick="applyBoxPreset(185, 138)" class="py-1.5 px-1 bg-white hover:bg-amber-100 border border-amber-200 rounded-lg text-[11px] font-semibold text-slate-700">4:3 Lebar</button>
+                  <button onclick="applyBoxPreset(128, 170, 'frame-circle')" class="py-1.5 px-1 bg-white hover:bg-amber-100 border border-amber-200 rounded-lg text-[11px] font-semibold text-slate-700">Oval</button>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="font-semibold text-slate-700">Lebar Kotak (Width)</label>
+                  <span id="val-box-w" class="font-bold text-amber-700">140px</span>
+                </div>
+                <input type="range" id="input-box-w" min="90" max="300" value="140" oninput="updateStyle('boxW', this.value)" class="w-full accent-amber-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="font-semibold text-slate-700">Tinggi Kotak (Height)</label>
+                  <span id="val-box-h" class="font-bold text-amber-700">168px</span>
+                </div>
+                <input type="range" id="input-box-h" min="90" max="300" value="168" oninput="updateStyle('boxH', this.value)" class="w-full accent-amber-600 cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: WARNA LATAR BELAKANG & CORAK -->
+          <div id="tab-bg" class="tab-content hidden space-y-5">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="font-bold text-slate-800 text-xs uppercase tracking-wider">Warna Latar Belakang</label>
+                <input type="color" id="input-bg-color" oninput="updateStyle('canvasBg', this.value)" class="w-7 h-7 rounded-lg cursor-pointer border border-slate-300" title="Pilih Warna Bebas" />
+              </div>
+              <div class="grid grid-cols-5 gap-2" id="bg-presets-grid"></div>
+            </div>
+
+            <hr class="border-slate-100" />
+
+            <div>
+              <label class="font-bold text-slate-800 text-xs uppercase tracking-wider block mb-2">Pilihan Corak / Tekstur</label>
+              <div class="grid grid-cols-3 gap-2" id="pattern-presets-grid"></div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-1">
+                <label class="font-semibold text-slate-700">Kepekatan Corak</label>
+                <span id="val-pattern-opacity" class="font-bold text-amber-700">25%</span>
+              </div>
+              <input type="range" id="input-pattern-opacity" min="0" max="100" value="25" oninput="updateStyle('patternOpacity', this.value)" class="w-full accent-amber-600 cursor-pointer" />
+            </div>
+
+            <hr class="border-slate-100" />
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="font-bold text-slate-800 text-xs uppercase tracking-wider">Warna Garis Pohon</label>
+                <input type="color" id="input-line-color" oninput="updateStyle('lineColor', this.value)" class="w-7 h-7 rounded-lg cursor-pointer border border-slate-300" />
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="font-semibold text-slate-700">Latar Kartu Anggota</label>
+                <select id="input-card-bg" onchange="updateStyle('cardBg', this.value)" class="bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium">
+                  <option value="rgba(255, 255, 255, 0.92)">Putih Transparan</option>
+                  <option value="#ffffff">Putih Solid</option>
+                  <option value="rgba(254, 243, 199, 0.88)">Krem Hangat</option>
+                  <option value="rgba(15, 23, 42, 0.82)">Gelap Elegan</option>
+                  <option value="transparent">Tanpa Kotak Kartu</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: WARNA TEKS & GAYA HURUF -->
+          <div id="tab-text" class="tab-content hidden space-y-5">
+            <div>
+              <label class="font-bold text-slate-800 text-xs uppercase tracking-wider block mb-2">Gaya Huruf Judul Utama</label>
+              <select id="input-title-font" onchange="updateStyle('titleFont', this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-medium">
+                <option value="'Playfair Display', serif">Playfair Display (Klasik Mewah)</option>
+                <option value="'Cinzel', serif">Cinzel (Ukiran Kerajaan)</option>
+                <option value="'Cormorant Garamond', serif">Cormorant Garamond (Editorial Anggun)</option>
+                <option value="'Great Vibes', cursive">Great Vibes (Kaligrafi Latin)</option>
+                <option value="'Dancing Script', cursive">Dancing Script (Tulisan Tangan)</option>
+                <option value="'Lora', serif">Lora (Serif Tradisional)</option>
+                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern Bersih)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="font-bold text-slate-800 text-xs uppercase tracking-wider block mb-2">Gaya Huruf Nama & Keterangan</label>
+              <select id="input-body-font" onchange="updateStyle('bodyFont', this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-medium">
+                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern Rapi)</option>
+                <option value="'Inter', sans-serif">Inter (Minimalis Tajam)</option>
+                <option value="'Lora', serif">Lora (Serif Klasik)</option>
+                <option value="'Merriweather', serif">Merriweather (Formal Tegas)</option>
+                <option value="'Cormorant Garamond', serif">Cormorant Garamond (Halus)</option>
+              </select>
+            </div>
+
+            <hr class="border-slate-100" />
+
+            <div class="space-y-3">
+              <label class="font-bold text-slate-800 text-xs uppercase tracking-wider block">Warna Teks</label>
+              <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <span class="font-semibold text-slate-700">Warna Judul Keluarga</span>
+                <input type="color" id="input-title-color" oninput="updateStyle('titleColor', this.value)" class="w-7 h-7 rounded-lg cursor-pointer border border-slate-300" />
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <span class="font-semibold text-slate-700">Warna Nama Anggota</span>
+                <input type="color" id="input-name-color" oninput="updateStyle('nameColor', this.value)" class="w-7 h-7 rounded-lg cursor-pointer border border-slate-300" />
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <span class="font-semibold text-slate-700">Warna Peran & Tahun</span>
+                <input type="color" id="input-sub-color" oninput="updateStyle('subColor', this.value)" class="w-7 h-7 rounded-lg cursor-pointer border border-slate-300" />
+              </div>
+            </div>
+
+            <hr class="border-slate-100" />
+
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="font-semibold text-slate-700">Ukuran Judul Utama</label>
+                  <span id="val-title-size" class="font-bold text-amber-700">32px</span>
+                </div>
+                <input type="range" id="input-title-size" min="20" max="54" value="32" oninput="updateStyle('titleSize', this.value)" class="w-full accent-amber-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="font-semibold text-slate-700">Ukuran Teks Nama</label>
+                  <span id="val-name-size" class="font-bold text-amber-700">14px</span>
+                </div>
+                <input type="range" id="input-name-size" min="11" max="22" value="14" oninput="updateStyle('nameSize', this.value)" class="w-full accent-amber-600 cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: KELOLA GENERASI SESUKA PENGGUNA -->
+          <div id="tab-gen" class="tab-content hidden space-y-4">
+            <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-3 text-blue-900 space-y-2">
+              <div class="font-bold flex items-center gap-1.5">
+                <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
+                <span>Tambah Generasi Bebas</span>
+              </div>
+              <p class="text-[11px] leading-relaxed text-blue-800">
+                Tambahkan generasi leluhur (Buyut) di bagian awal, atau tambahkan generasi keturunan (Cucu, Cicit) di bagian akhir tanpa batas.
+              </p>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="addGeneration('top')" class="py-2 px-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-[11px] flex items-center justify-center gap-1 shadow-xs transition">
+                  <i data-lucide="arrow-up-circle" class="w-3.5 h-3.5"></i>
+                  <span>+ Generasi Awal</span>
+                </button>
+                <button onclick="addGeneration('bottom')" class="py-2 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold text-[11px] flex items-center justify-center gap-1 shadow-xs transition">
+                  <i data-lucide="arrow-down-circle" class="w-3.5 h-3.5"></i>
+                  <span>+ Generasi Akhir</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="font-bold text-slate-800 text-xs uppercase tracking-wider block mb-2">Daftar Urutan Generasi</label>
+              <div id="generations-manager-list" class="space-y-2"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- WRAPPER SIDEBAR MODE 2: STUDIO FOTO PRIBADI & KELUARGA BESAR        -->
+      <!-- =================================================================== -->
+      <div id="sidebar-portrait-mode" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Header Panel Mode Foto -->
+        <div class="p-3 border-b border-slate-200 bg-gradient-to-r from-emerald-50 to-amber-50 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="image" class="w-4 h-4 text-emerald-700"></i>
+            <span class="font-bold text-xs text-slate-800 uppercase tracking-wider">Studio Bingkai Foto Mewah</span>
+          </div>
+          <button onclick="toggleSidebar()" class="lg:hidden p-1 text-slate-500 hover:text-slate-800">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-5 text-xs">
+
+          <!-- 1. Pilih Tata Letak Bingkai (Pribadi Tunggal vs Keluarga Besar vs Kolase) -->
+          <div class="space-y-2">
+            <label class="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="layout-template" class="w-4 h-4 text-emerald-600"></i>
+              <span>Model Susunan Foto</span>
+            </label>
+            <div class="grid grid-cols-2 gap-2" id="portrait-layout-grid">
+              <button onclick="updatePortraitSetting('layout', 'single-portrait')" data-playout="single-portrait"
+                class="playout-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-emerald-500 text-left transition">
+                <div class="font-bold text-[11px] text-slate-900">Foto Pribadi / Pasangan</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">1 Bingkai Potret Tegak (3:4)</div>
+              </button>
+              <button onclick="updatePortraitSetting('layout', 'family-landscape')" data-playout="family-landscape"
+                class="playout-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-emerald-500 text-left transition">
+                <div class="font-bold text-[11px] text-slate-900">Foto Keluarga Besar</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">1 Bingkai Lebar Bersama (4:3)</div>
+              </button>
+              <button onclick="updatePortraitSetting('layout', 'collage-3')" data-playout="collage-3"
+                class="playout-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-emerald-500 text-left transition">
+                <div class="font-bold text-[11px] text-slate-900">Kolase 3 Foto Utama</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">1 Foto Utama + 2 Pendamping</div>
+              </button>
+              <button onclick="updatePortraitSetting('layout', 'collage-4')" data-playout="collage-4"
+                class="playout-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-emerald-500 text-left transition">
+                <div class="font-bold text-[11px] text-slate-900">Galeri Keluarga 4 Foto</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Grid 2×2 Simetris Mewah</div>
+              </button>
+            </div>
+          </div>
+
+          <hr class="border-slate-100" />
+
+          <!-- 2. Pilihan Desain Bingkai Mewah -->
+          <div class="space-y-2">
+            <label class="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="frame" class="w-4 h-4 text-amber-600"></i>
+              <span>Pilihan Bingkai Pigura Besar</span>
+            </label>
+            <div class="grid grid-cols-2 gap-2" id="portrait-frames-grid">
+              <!-- Dirender via JS -->
+            </div>
+          </div>
+
+          <!-- Pengaturan Lis Dalam (Matboard) & Jarak Foto -->
+          <div class="space-y-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div>
+              <div class="flex justify-between mb-1">
+                <label class="font-semibold text-slate-700">Lebar Lis Dalam (Matboard)</label>
+                <span id="val-p-mat" class="font-bold text-emerald-700">24px</span>
+              </div>
+              <input type="range" id="input-p-mat" min="0" max="64" value="24" oninput="updatePortraitSetting('matPadding', Number(this.value))" class="w-full accent-emerald-600 cursor-pointer" />
+            </div>
+
+            <div class="flex items-center justify-between">
+              <label class="font-semibold text-slate-700">Warna Lis / Latar Pigura</label>
+              <div class="flex items-center gap-1.5">
+                <button onclick="updatePortraitSetting('matColor', '#fdfbf7')" class="w-5 h-5 rounded-full bg-[#fdfbf7] border border-slate-300" title="Krem Gading"></button>
+                <button onclick="updatePortraitSetting('matColor', '#ffffff')" class="w-5 h-5 rounded-full bg-white border border-slate-300" title="Putih Galeri"></button>
+                <button onclick="updatePortraitSetting('matColor', '#18181b')" class="w-5 h-5 rounded-full bg-zinc-900 border border-slate-300" title="Hitam Mewah"></button>
+                <button onclick="updatePortraitSetting('matColor', '#451a03')" class="w-5 h-5 rounded-full bg-amber-950 border border-slate-300" title="Cokelat Keraton"></button>
+                <input type="color" id="input-p-matcolor" value="#fdfbf7" oninput="updatePortraitSetting('matColor', this.value)" class="w-6 h-6 rounded cursor-pointer border border-slate-300" />
+              </div>
+            </div>
+
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Efek Warna Foto Studio</label>
+              <select id="input-p-filter" onchange="updatePortraitSetting('photoFilter', this.value)" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-medium">
+                <option value="filter-original">Asli (Natural Tajam)</option>
+                <option value="filter-warm">Warm Studio (Hangat Berwibawa)</option>
+                <option value="filter-crisp">Ultra Crisp (Cerah Kontras Tinggi)</option>
+                <option value="filter-vintage">Vintage Klasik (Nuansa Kenangan)</option>
+                <option value="filter-bw">Hitam Putih Artistik (Monokrom)</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="border-slate-100" />
+
+          <!-- 3. Custom Plakat Nama & Keterangan di Bawah Foto -->
+          <div class="space-y-3 bg-amber-50/80 p-3.5 rounded-xl border border-amber-200">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5 text-amber-900 font-bold text-xs uppercase tracking-wider">
+                <i data-lucide="award" class="w-4 h-4 text-amber-600"></i>
+                <span>Plakat Nama di Bawah Foto</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="input-p-showplaque" checked onchange="updatePortraitSetting('showPlaque', this.checked)" class="accent-amber-600 rounded" />
+                <span class="text-[11px] font-semibold text-slate-700">Tampilkan</span>
+              </label>
+            </div>
+
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Gaya Plakat Nama</label>
+              <select id="input-p-plaquestyle" onchange="updatePortraitSetting('plaqueStyle', this.value)" class="w-full bg-white border border-amber-300 rounded-xl px-2.5 py-1.5 text-xs font-medium">
+                <option value="brass">Plakat Kuningan Emas Mewah</option>
+                <option value="classic-card">Kartu Elegan Bersih</option>
+                <option value="dark-luxury">Plakat Hitam Lis Emas</option>
+                <option value="minimal-text">Teks Langsung Tanpa Kotak</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Judul / Nama Utama</label>
+              <input type="text" id="input-p-title" oninput="updatePortraitSetting('title', this.value)"
+                class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+            </div>
+
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Daftar Nama Anggota / Keterangan Bawah</label>
+              <textarea id="input-p-names" rows="2" oninput="updatePortraitSetting('namesText', this.value)"
+                class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs leading-relaxed"></textarea>
+            </div>
+
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Tahun / Momen Kenangan</label>
+              <input type="text" id="input-p-year" oninput="updatePortraitSetting('yearText', this.value)"
+                class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs" />
+            </div>
+
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Jenis Huruf Plakat</label>
+              <select id="input-p-font" onchange="updatePortraitSetting('fontFamily', this.value)" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs">
+                <option value="'Playfair Display', serif">Playfair Display (Klasik Mewah)</option>
+                <option value="'Cinzel', serif">Cinzel (Ukiran Plakat Resmi)</option>
+                <option value="'Great Vibes', cursive">Great Vibes (Kaligrafi Anggun)</option>
+                <option value="'Cormorant Garamond', serif">Cormorant Garamond (Editorial)</option>
+                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern)</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer Status Penyimpanan -->
+      <div class="p-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-[11px] text-slate-500">
+        <span id="save-indicator" class="flex items-center gap-1 text-emerald-700 font-medium">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Tersimpan otomatis
+        </span>
+        <span id="gen-count-badge" class="font-semibold text-slate-700">3 Generasi</span>
+      </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- AREA WORKSPACE KANVAS UTAMA                                         -->
+    <!-- =================================================================== -->
+    <main id="workspace-wrapper" class="flex-1 overflow-auto p-4 sm:p-8 flex flex-col items-center">
+      
+      <!-- TOOLBAR CEPAT UNTUK MODE 1: POHON SILSILAH -->
+      <div id="toolbar-tree-mode" class="no-print mb-4 flex flex-wrap items-center justify-center gap-2">
+        <button onclick="addGeneration('top')" class="px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 text-slate-700 border border-slate-300 shadow-xs text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span>+ Generasi Awal (Leluhur)</span>
+        </button>
+        <button onclick="addGeneration('bottom')" class="px-3 py-1.5 rounded-full bg-white hover:bg-emerald-50 text-slate-700 border border-slate-300 shadow-xs text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>+ Generasi Akhir (Keturunan)</span>
+        </button>
+        <div class="h-4 w-px bg-slate-300 mx-1 hidden sm:block"></div>
+        <button onclick="toggleQuickOrientation()" class="px-3 py-1.5 rounded-full bg-amber-100/90 hover:bg-amber-200 text-amber-900 border border-amber-300 shadow-xs text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+          <span id="quick-orient-label">Mode: Vertikal (Atas-Bawah)</span>
+        </button>
+      </div>
+
+      <!-- TOOLBAR CEPAT UNTUK MODE 2: STUDIO FOTO PRIBADI & KELUARGA BESAR -->
+      <div id="toolbar-portrait-mode" class="no-print hidden mb-4 flex flex-wrap items-center justify-center gap-2">
+        <span class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-700"></i>
+          <span>Klik pada area foto untuk mengunggah foto HD pribadi atau keluarga besar</span>
+        </span>
+        <button onclick="triggerPortraitSlotUpload(0)" class="px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 shadow-xs text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="upload" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span>Unggah Foto Utama</span>
+        </button>
+      </div>
+
+      <!-- STAGE ZOOMABLE -->
+      <div id="zoom-stage" class="origin-top transition-transform duration-150">
+        
+        <!-- KANVAS 1: POHON SILSILAH KELUARGA -->
+        <div id="tree-capture-area" class="w-max min-w-[820px] rounded-3xl shadow-2xl border border-slate-300/80 p-8 sm:p-12 overflow-hidden">
+          <div id="pattern-overlay" class="pattern-parchment"></div>
+
+          <div class="relative z-10 flex flex-col items-center">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+              <div contenteditable="true" id="canvas-subtitle" oninput="updateMeta('subtitle', this.innerText)" class="dyn-subtitle-color text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] mb-1.5 opacity-80">
+                Pohon Keluarga & Warisan Kenangan
+              </div>
+              <h2 contenteditable="true" id="canvas-title" oninput="updateMeta('title', this.innerText)" class="dyn-title-font font-bold leading-tight">
+                Silsilah Keluarga Besar Wijaya
+              </h2>
+              <p contenteditable="true" id="canvas-desc" oninput="updateMeta('description', this.innerText)" class="dyn-subtitle-color text-xs sm:text-sm mt-2 opacity-80">
+                Klik kotak foto untuk mengunggah foto & klik teks mana saja untuk mengedit
+              </p>
+            </div>
+
+            <div id="tree-diagram-wrapper" class="relative w-full flex flex-col items-center">
+              <svg id="tree-connectors-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"></svg>
+              <div id="generations-canvas-root" class="relative z-10 w-full flex flex-col items-center"></div>
+            </div>
+
+            <div class="w-full mt-10 pt-4 border-t connector-line-border flex items-center justify-between text-[11px] dyn-subtitle-color opacity-70">
+              <span id="canvas-footer-count">Bagan Silsilah Keluarga</span>
+              <span contenteditable="true" id="canvas-footer" oninput="updateMeta('footer', this.innerText)">Disusun dengan penuh cinta</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KANVAS 2: STUDIO FOTO PRIBADI & KELUARGA BESAR DALAM SATU BINGKAI -->
+        <div id="portrait-capture-area" class="hidden relative overflow-hidden transition-all duration-200 pframe-royal-gold"
+          style="background-color: #fdfbf7; padding: 24px;">
+          <div id="portrait-pattern-overlay" class="pattern-parchment opacity-20"></div>
+          
+          <div id="portrait-inner-stage" class="relative z-10 flex flex-col items-center">
+            <!-- Grid Foto Pribadi / Keluarga Besar dirender dinamis di sini -->
+            <div id="portrait-photos-container" class="w-full"></div>
+
+            <!-- Plakat Nama & Keterangan Kustom di Bawah Foto -->
+            <div id="portrait-plaque-container" class="w-full mt-5 flex justify-center"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL EKSPOR & CETAK RESOLUSI ULTRA-TINGGI (ANTI PECAH) -->
+  <div id="export-hd-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <i data-lucide="printer" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">Ekspor & Cetak Ultra-HD</h3>
+            <p class="text-[11px] text-slate-500">Resolusi tinggi 300 DPI untuk bingkai foto dinding besar</p>
+          </div>
+        </div>
+        <button onclick="closeExportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2.5">
+        <label class="font-bold text-slate-800 text-xs uppercase tracking-wider block">Pilih Kualitas Resolusi Cetak:</label>
+        
+        <label class="flex items-start gap-3 p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-400 cursor-pointer transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50">
+          <input type="radio" name="export-scale" value="2" onchange="updateExportPreviewInfo()" class="mt-1 accent-emerald-600" />
+          <div class="flex-1 text-xs">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>Standar HD (2x)</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Cepat • Bingkai A4</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">Cocok untuk dibagikan ke WhatsApp, media sosial, atau cetak ukuran meja (20×30 cm).</p>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-3 p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-400 cursor-pointer transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50">
+          <input type="radio" name="export-scale" value="4" checked onchange="updateExportPreviewInfo()" class="mt-1 accent-emerald-600" />
+          <div class="flex-1 text-xs">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>Super HD Cetak (4x)</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Rekomendasi • A3 / A2</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">Tajam untuk cetak pigura ruang tamu ukuran sedang hingga besar (40×60 cm).</p>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-3 p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-400 cursor-pointer transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50">
+          <input type="radio" name="export-scale" value="6" onchange="updateExportPreviewInfo()" class="mt-1 accent-emerald-600" />
+          <div class="flex-1 text-xs">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>Ultra-HD Poster Besar (6x • Anti Pecah)</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Bingkai Besar A1 / A0</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">Kualitas percetakan profesional (60×90 cm hingga 100×150 cm) tanpa pecah atau blur.</p>
+          </div>
+        </label>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between text-xs">
+        <span class="text-slate-600 font-medium">Estimasi Dimensi Gambar:</span>
+        <span id="export-pixel-estimate" class="font-bold text-slate-900 font-mono">4000 × 3200 px</span>
+      </div>
+
+      <div id="export-progress-wrap" class="hidden space-y-1.5">
+        <div class="flex justify-between text-[11px] font-semibold text-emerald-700">
+          <span id="export-progress-text">Merender kanvas resolusi tinggi...</span>
+          <span>Mohon tunggu</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div class="h-full bg-emerald-600 animate-pulse w-full"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="executeHighResExport('png')" id="btn-run-png" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Unduh Gambar PNG</span>
+        </button>
+        <button onclick="executeHighResExport('print')" id="btn-run-print" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white shadow-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Cetak / Simpan PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan Posisi & Zoom Foto Individu (Berlaku untuk Silsilah & Studio Foto) -->
+  <div id="photo-adjust-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+          <i data-lucide="crop" class="w-4 h-4 text-amber-600"></i>
+          <span>Atur Posisi & Zoom Foto</span>
+        </h3>
+        <button onclick="closePhotoAdjustModal()" class="p-1 text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex justify-center bg-slate-100 p-4 rounded-xl border border-slate-200">
+        <div id="adjust-preview-box" class="photo-box frame-classic">
+          <img id="adjust-preview-img" src="" alt="Preview" class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <div class="flex justify-between mb-1">
+            <label class="font-semibold text-slate-700">Perbesar Foto (Zoom)</label>
+            <span id="adj-val-zoom" class="font-bold text-amber-700">100%</span>
+          </div>
+          <input type="range" id="adj-zoom" min="100" max="240" value="100" oninput="previewPhotoAdjust()" class="w-full accent-amber-600" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1">
+            <label class="font-semibold text-slate-700">Geser Horizontal (Kiri - Kanan)</label>
+            <span id="adj-val-x" class="font-bold text-amber-700">50%</span>
+          </div>
+          <input type="range" id="adj-x" min="0" max="100" value="50" oninput="previewPhotoAdjust()" class="w-full accent-amber-600" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1">
+            <label class="font-semibold text-slate-700">Geser Vertikal (Atas - Bawah)</label>
+            <span id="adj-val-y" class="font-bold text-amber-700">50%</span>
+          </div>
+          <input type="range" id="adj-y" min="0" max="100" value="50" oninput="previewPhotoAdjust()" class="w-full accent-amber-600" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button onclick="resetPhotoAdjust()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Reset Posisi</button>
+        <div class="flex gap-2">
+          <button onclick="triggerPhotoUploadFromModal()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200">Ganti Foto</button>
+          <button onclick="savePhotoAdjust()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Reset -->
+  <div id="reset-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+      <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-base font-bold text-slate-900">Reset Template Studio?</h3>
+      <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+        Semua foto, pengaturan posisi jarak, bingkai foto keluarga, dan generasi tambahan akan dikembalikan ke template awal.
+      </p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Ya, Reset Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 text-xs font-medium">
+      <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+      <span id="toast-msg">Tersimpan</span>
+    </div>
+  </div>
+
+  <!-- MODAL AUTENTIKASI PENGGUNA (DAFTAR & LOGIN) -->
+  <div id="auth-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-gradient-to-r from-amber-600 via-amber-700 to-stone-800 p-6 text-white relative">
+        <button onclick="closeAuthModal()" class="absolute top-4 right-4 p-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center mb-3 border border-white/20">
+          <i data-lucide="shield-check" class="w-6 h-6 text-amber-200"></i>
+        </div>
+        <h3 id="auth-modal-title" class="text-lg font-bold leading-snug">Masuk ke Akun Studio</h3>
+        <p id="auth-modal-desc" class="text-xs text-amber-100/90 mt-1">
+          Masuk atau daftar akun terlebih dahulu untuk melanjutkan pengunduhan & cetak desain Anda.
+        </p>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200">
+          <button type="button" onclick="switchAuthTab('login')" id="tab-auth-login"
+            class="py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition">
+            Masuk (Login)
+          </button>
+          <button type="button" onclick="switchAuthTab('register')" id="tab-auth-register"
+            class="py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            Daftar Akun Baru
+          </button>
+        </div>
+
+        <form id="auth-form" onsubmit="submitAuthForm(event)" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Username</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="auth-username" required minlength="3" placeholder="Masukkan username Anda"
+                class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Email</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="email" id="auth-email" required placeholder="nama@email.com"
+                class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="password" id="auth-password" required minlength="4" placeholder="Minimal 4 karakter"
+                class="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none transition" />
+              <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700" title="Lihat/Sembunyikan Password">
+                <i data-lucide="eye" id="auth-eye-icon" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="auth-error-msg" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-medium"></div>
+
+          <button type="submit" id="auth-submit-btn"
+            class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span id="auth-submit-label">Masuk & Lanjutkan</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PEMBAYARAN PAKET AKSES 1 BULAN (QRIS, DANA, OVO, VIRTUAL ACCOUNT) -->
+  <div id="payment-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+      
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center">
+            <i data-lucide="credit-card" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base leading-tight">Aktivasi Akses Unduh & Cetak 1 Bulan</h3>
+            <p class="text-[11px] text-slate-400">Bebas unduh PNG Ultra-HD & cetak PDF selama 30 hari penuh</p>
+          </div>
+        </div>
+        <button onclick="closePaymentModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4 text-xs">
+        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Akun Terdaftar</div>
+            <div id="pay-user-identity" class="font-bold text-slate-900 text-xs mt-0.5">username (email@domain.com)</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Paket: <span class="font-semibold text-emerald-700">Studio Pro 1 Bulan (30 Hari)</span></div>
+          </div>
+          <div class="text-right">
+            <div class="text-[10px] text-slate-500">Total Pembayaran</div>
+            <div class="text-lg font-extrabold text-amber-700">Rp 29.000</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-2">Pilih Metode Pembayaran:</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button type="button" onclick="selectPaymentMethod('qris')" data-pay-method="qris"
+              class="pay-method-btn p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 flex flex-col items-center justify-center gap-1 transition">
+              <span class="font-black text-xs tracking-tight text-slate-900">QRIS</span>
+              <span class="text-[9px] text-slate-500">Semua E-Wallet</span>
+            </button>
+
+            <button type="button" onclick="selectPaymentMethod('dana')" data-pay-method="dana"
+              class="pay-method-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-sky-400 flex flex-col items-center justify-center gap-1 transition">
+              <span class="font-black text-xs text-sky-600">DANA</span>
+              <span class="text-[9px] text-slate-500">Dompet Digital</span>
+            </button>
+
+            <button type="button" onclick="selectPaymentMethod('ovo')" data-pay-method="ovo"
+              class="pay-method-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-400 flex flex-col items-center justify-center gap-1 transition">
+              <span class="font-black text-xs text-purple-700">OVO</span>
+              <span class="text-[9px] text-slate-500">OVO Cash / Points</span>
+            </button>
+
+            <button type="button" onclick="selectPaymentMethod('va')" data-pay-method="va"
+              class="pay-method-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-amber-400 flex flex-col items-center justify-center gap-1 transition">
+              <span class="font-black text-xs text-amber-700">Virtual Akun</span>
+              <span class="text-[9px] text-slate-500">Transfer Bank VA</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="payment-detail-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-4"></div>
+
+        <div id="payment-verifying-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center gap-2.5 text-emerald-800">
+          <div class="w-4 h-4 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin shrink-0"></div>
+          <span class="font-semibold text-xs">Memverifikasi pembayaran & mengaktifkan masa aktif 30 hari pada akun Anda...</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="closePaymentModal()" class="px-4 py-2.5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition">
+            Nanti Saja
+          </button>
+          <button type="button" id="btn-confirm-payment" onclick="confirmPaymentAndActivate()"
+            class="flex-1 py-3 px-4 rounded-xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Saya Sudah Bayar & Aktifkan 1 Bulan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROFIL AKUN & STATUS MASA AKTIF -->
+  <div id="profile-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-base">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="prof-username" class="font-bold text-slate-900 text-sm">Username</h3>
+            <p id="prof-email" class="text-[11px] text-slate-500">email@domain.com</p>
+          </div>
+        </div>
+        <button onclick="closeProfileModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="prof-status-card" class="p-3.5 rounded-2xl border space-y-1.5"></div>
+
+      <div class="flex items-center justify-between gap-2 pt-2">
+        <button onclick="logoutUser()" class="px-3.5 py-2 rounded-xl font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 flex items-center gap-1.5 transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Keluar Akun</span>
+        </button>
+        <button id="prof-action-btn" onclick="handleProfileAction()" class="px-4 py-2 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+          Unduh Desain HD
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'studio_silsilah_keluarga_v4';
+    const USERS_DB_KEY = 'studio_silsilah_users_db_v1';
+    const SESSION_KEY = 'studio_silsilah_active_session_v1';
+    const SUBSCRIPTION_DAYS = 30;
+
+    let currentStudioMode = 'tree'; // 'tree' | 'portrait'
+    let currentZoom = 1;
+    let activeUploadTarget = null;
+    let activePortraitSlotIdx = 0;
+    let activeLandingDemoSlotKey = null;
+    let activeLandingDemoStyle = 'keraton';
+    let activeAdjustTarget = null;
+    let authMode = 'login';
+    let landingAuthMode = 'register';
+    let selectedPayMethod = 'qris';
+    let selectedVaBank = 'BCA';
+    let paymentTimerInterval = null;
+
+    // Penyimpanan foto resolusi penuh di memori sesi
+    const highResPhotoMemory = {};
+
+    // Data Uji Coba Langsung Halaman Awal (Kotak Foto Kosong Interaktif 4 Generasi)
+    const DEFAULT_LANDING_DEMO = {
+      title: 'Silsilah Keluarga Besar Anda',
+      slots: {
+        kakek: { role: 'Kakek', name: 'Nama Kakek', year: 'Tahun Lahir', photo: '' },
+        nenek: { role: 'Nenek', name: 'Nama Nenek', year: 'Tahun Lahir', photo: '' },
+        ayah:  { role: 'Ayah', name: 'Nama Ayah', year: 'Tahun Lahir', photo: '' },
+        ibu:   { role: 'Ibu', name: 'Nama Ibu', year: 'Tahun Lahir', photo: '' },
+        putra: { role: 'Putra', name: 'Nama Putra', year: 'Tahun Lahir', photo: '' },
+        istri: { role: 'Menantu', name: 'Nama Istri', year: 'Tahun Lahir', photo: '' },
+        cucu1: { role: 'Cucu 1', name: 'Nama Cucu 1', year: 'Tahun Lahir', photo: '' },
+        cucu2: { role: 'Cucu 2', name: 'Nama Cucu 2', year: 'Tahun Lahir', photo: '' },
+        cucu3: { role: 'Cucu 3', name: 'Nama Cucu 3', year: 'Tahun Lahir', photo: '' }
+      }
+    };
+    let landingDemoData = JSON.parse(JSON.stringify(DEFAULT_LANDING_DEMO));
+// ... existing code ... -->
+      window.addEventListener('resize', () => {
+        drawTreeConnectors();
+        drawLandingDemoConnectors();
+      });
+    });
+
+    // --- KONTROL TAMPILAN AWAL (LANDING LOGIN + UJI COBA LANGSUNG TEMPLATE KOSONG) ---
+    function setActiveLandingDemoSlot(key) {
+      activeLandingDemoSlotKey = key;
+      const sharedInput = document.getElementById('landing-demo-photo-input');
+      if (sharedInput) {
+        sharedInput.value = '';
+      }
+    }
+
+    function triggerLandingDemoUpload(key) {
+      activeLandingDemoSlotKey = key;
+      const sharedInput = document.getElementById('landing-demo-photo-input');
+      if (sharedInput) {
+        sharedInput.value = '';
+        try {
+          sharedInput.click();
+          return;
+        } catch (e) {
+          // Lanjut ke fallback dinamis
+        }
+      }
+      // Fallback input dinamis jika diblokir oleh kebijakan browser mobile tertentu
+      const tempInput = document.createElement('input');
+      tempInput.type = 'file';
+      tempInput.accept = 'image/*';
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      tempInput.style.pointerEvents = 'none';
+      tempInput.onchange = function(ev) {
+        handleLandingDemoFileChange(ev);
+        if (tempInput.parentNode) tempInput.parentNode.removeChild(tempInput);
+      };
+      document.body.appendChild(tempInput);
+      tempInput.click();
+    }
+
+    function handleLandingDemoFileChange(event) {
+      const file = event && event.target && event.target.files ? event.target.files[0] : null;
+      const slotKey = activeLandingDemoSlotKey;
+      if (!file || !slotKey || !landingDemoData.slots[slotKey]) return;
+
+      const reader = new FileReader();
+      reader.onload = function(loadEvent) {
+        const rawDataUrl = loadEvent.target.result;
+        const img = new Image();
+        img.onload = function() {
+          // Optimalkan ukuran gambar agar jernih dan ringan tersimpan ke Studio Editor
+          const maxDim = 900;
+          let targetW = img.width;
+          let targetH = img.height;
+          if (targetW > maxDim || targetH > maxDim) {
+            if (targetW >= targetH) {
+              targetH = Math.round((targetH * maxDim) / targetW);
+              targetW = maxDim;
+            } else {
+              targetW = Math.round((targetW * maxDim) / targetH);
+              targetH = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+          const optimizedUrl = canvas.toDataURL('image/jpeg', 0.9);
+
+          landingDemoData.slots[slotKey].photo = optimizedUrl;
+          syncLandingDemoToEditorState();
+          renderLandingDemoCards();
+          showToast(`Foto ${landingDemoData.slots[slotKey].role} berhasil diunggah!`);
+        };
+        img.onerror = function() {
+          landingDemoData.slots[slotKey].photo = rawDataUrl;
+          syncLandingDemoToEditorState();
+          renderLandingDemoCards();
+          showToast(`Foto ${landingDemoData.slots[slotKey].role} berhasil diunggah!`);
+        };
+        img.src = rawDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeLandingDemoPhoto(event, key) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      if (!landingDemoData.slots[key]) return;
+      landingDemoData.slots[key].photo = '';
+      syncLandingDemoToEditorState();
+      renderLandingDemoCards();
+      showToast(`Foto ${landingDemoData.slots[key].role} dihapus`);
+    }
+
+    function updateLandingDemoTitle(newTitle) {
+      landingDemoData.title = (newTitle || '').trim() || 'Silsilah Keluarga Besar Anda';
+      syncLandingDemoToEditorState();
+    }
+
+    function updateLandingDemoSlot(key, field, value) {
+      if (!landingDemoData.slots[key]) return;
+      landingDemoData.slots[key][field] = (value || '').trim();
+      syncLandingDemoToEditorState();
+    }
+
+    function resetLandingDemo() {
+      landingDemoData = JSON.parse(JSON.stringify(DEFAULT_LANDING_DEMO));
+      syncLandingDemoToEditorState();
+      renderLandingDemoCards();
+      showToast('Semua kotak silsilah dikosongkan ulang');
+    }
+
+    function syncLandingDemoToEditorState() {
+      if (typeof appState === 'undefined' || !appState) return;
+      appState.meta.title = landingDemoData.title;
+
+      // Sinkronkan juga pilihan gaya tampilan awal ke tema editor
+      if (activeLandingDemoStyle === 'modern') {
+        appState.styles.canvasBg = '#0f172a';
+        appState.styles.titleColor = '#fbbf24';
+        appState.styles.nameColor = '#f8fafc';
+        appState.styles.subColor = '#94a3b8';
+        appState.styles.lineColor = '#10b981';
+        appState.styles.frameColor = '#10b981';
+        appState.styles.frameStyle = 'frame-circle';
+        appState.styles.cardBg = 'rgba(30, 41, 59, 0.85)';
+      } else if (activeLandingDemoStyle === 'vintage') {
+        appState.styles.canvasBg = '#f5ebd6';
+        appState.styles.titleColor = '#451a03';
+        appState.styles.nameColor = '#292524';
+        appState.styles.subColor = '#78350f';
+        appState.styles.lineColor = '#78350f';
+        appState.styles.frameColor = '#92400e';
+        appState.styles.frameStyle = 'frame-vintage';
+        appState.styles.cardBg = 'rgba(255, 251, 235, 0.9)';
+      } else {
+        appState.styles.canvasBg = '#fdfbf7';
+        appState.styles.titleColor = '#78350f';
+        appState.styles.nameColor = '#1c1917';
+        appState.styles.subColor = '#57534e';
+        appState.styles.lineColor = '#b45309';
+        appState.styles.frameColor = '#d97706';
+        appState.styles.frameStyle = 'frame-classic';
+        appState.styles.cardBg = 'rgba(255, 255, 255, 0.92)';
+      }
+
+      const s = landingDemoData.slots;
+      appState.generations = [
+        {
+          id: 'gen-1',
+          label: 'Generasi 1 (Kakek & Nenek)',
+          units: [
+            {
+              id: 'u-1',
+              type: 'couple',
+              p1: { role: s.kakek.role, name: s.kakek.name, year: s.kakek.year, photo: s.kakek.photo, zoom: 100, posX: 50, posY: 20 },
+              p2: { role: s.nenek.role, name: s.nenek.name, year: s.nenek.year, photo: s.nenek.photo, zoom: 100, posX: 50, posY: 20 }
+            }
+          ]
+        },
+        {
+          id: 'gen-2',
+          label: 'Generasi 2 (Ayah & Ibu)',
+          units: [
+            {
+              id: 'u-2',
+              type: 'couple',
+              p1: { role: s.ayah.role, name: s.ayah.name, year: s.ayah.year, photo: s.ayah.photo, zoom: 100, posX: 50, posY: 20 },
+              p2: { role: s.ibu.role, name: s.ibu.name, year: s.ibu.year, photo: s.ibu.photo, zoom: 100, posX: 50, posY: 20 }
+            }
+          ]
+        },
+        {
+          id: 'gen-3',
+          label: 'Generasi 3 (Putra & Menantu)',
+          units: [
+            {
+              id: 'u-3',
+              type: 'couple',
+              p1: { role: s.putra.role, name: s.putra.name, year: s.putra.year, photo: s.putra.photo, zoom: 100, posX: 50, posY: 20 },
+              p2: { role: s.istri.role, name: s.istri.name, year: s.istri.year, photo: s.istri.photo, zoom: 100, posX: 50, posY: 20 }
+            }
+          ]
+        },
+        {
+          id: 'gen-4',
+          label: 'Generasi 4 (Cucu-Cucu)',
+          units: [
+            {
+              id: 'u-4a',
+              type: 'single',
+              p1: { role: s.cucu1.role, name: s.cucu1.name, year: s.cucu1.year, photo: s.cucu1.photo, zoom: 100, posX: 50, posY: 20 }
+            },
+            {
+              id: 'u-4b',
+              type: 'single',
+              p1: { role: s.cucu2.role, name: s.cucu2.name, year: s.cucu2.year, photo: s.cucu2.photo, zoom: 100, posX: 50, posY: 20 }
+            },
+            {
+              id: 'u-4c',
+              type: 'single',
+              p1: { role: s.cucu3.role, name: s.cucu3.name, year: s.cucu3.year, photo: s.cucu3.photo, zoom: 100, posX: 50, posY: 20 }
+            }
+          ]
+        }
+      ];
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Penyimpanan lokal penuh:', e);
+      }
+
+      if (typeof syncControlsWithState === 'function') syncControlsWithState();
+      if (typeof applyStylesToDOM === 'function') applyStylesToDOM();
+      if (typeof renderAll === 'function') renderAll();
+    }
+
+    function renderLandingDemoCards() {
+      const titleEl = document.getElementById('ai-sc-title');
+      if (titleEl && document.activeElement !== titleEl) {
+        titleEl.innerText = landingDemoData.title;
+      }
+
+      const isModern = activeLandingDemoStyle === 'modern';
+      const isVintage = activeLandingDemoStyle === 'vintage';
+
+      Object.keys(landingDemoData.slots).forEach(key => {
+        const container = document.getElementById(`ldemo-card-${key}`);
+        if (!container) return;
+        const item = landingDemoData.slots[key];
+        const isCucu = key.startsWith('cucu');
+
+        const sizeClass = isCucu ? 'w-14 h-16 sm:w-16 sm:h-20' : 'w-16 h-20 sm:w-20 sm:h-24';
+        const frameRadius = isModern ? 'rounded-full' : (isVintage ? 'rounded-md' : 'rounded-xl');
+        const frameBorder = isModern
+          ? 'border-2 border-dashed border-emerald-400/80 bg-slate-700/70'
+          : (isVintage ? 'border-2 border-dashed border-amber-800/75 bg-amber-100/70' : 'border-2 border-dashed border-amber-500 bg-amber-50/80');
+        const solidBorder = isModern
+          ? 'border-2 border-emerald-400'
+          : (isVintage ? 'border-2 border-amber-800' : 'border-2 border-amber-600');
+
+        const roleColor = isModern ? 'text-emerald-400' : (isVintage ? 'text-amber-900' : 'text-amber-800');
+        const nameColor = isModern ? 'text-white' : 'text-stone-900';
+        const yearColor = isModern ? 'text-slate-300' : 'text-stone-500';
+        const placeholderText = isModern ? 'text-slate-200' : 'text-amber-800/90';
+
+        container.innerHTML = `
+          <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider ${roleColor} mb-1">${escapeHtml(item.role)}</span>
+          <div class="relative group/ldemo">
+            <label for="landing-demo-photo-input"
+              onclick="setActiveLandingDemoSlot('${key}')"
+              role="button"
+              tabindex="0"
+              aria-label="Unggah foto ${escapeHtml(item.role)}"
+              title="Klik untuk memilih foto ${escapeHtml(item.role)} dari galeri"
+              class="ai-avatar-frame ${sizeClass} ${frameRadius} ${item.photo ? solidBorder : frameBorder} overflow-hidden shadow-inner cursor-pointer relative flex items-center justify-center transition active:scale-95 hover:scale-105 select-none">
+              ${item.photo ? `
+                <img src="${item.photo}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover object-top pointer-events-none" />
+                <div class="absolute inset-x-0 bottom-0 bg-black/65 py-0.5 text-center text-white text-[7px] font-bold tracking-wide pointer-events-none">
+                  Ganti Foto
+                </div>
+              ` : `
+                <div class="flex flex-col items-center justify-center text-center px-1 ${placeholderText} pointer-events-none">
+                  <i data-lucide="camera" class="w-4 h-4 mb-0.5 opacity-90"></i>
+                  <span class="text-[7px] sm:text-[8px] font-bold leading-tight">Klik Unggah Foto</span>
+                </div>
+              `}
+            </label>
+            ${item.photo ? `
+              <button type="button"
+                onclick="removeLandingDemoPhoto(event, '${key}')"
+                title="Hapus foto ${escapeHtml(item.role)}"
+                class="absolute -top-1.5 -right-1.5 z-20 w-5 h-5 rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-md flex items-center justify-center border border-white cursor-pointer">
+                <i data-lucide="x" class="w-3 h-3"></i>
+              </button>
+            ` : ''}
+          </div>
+          <div contenteditable="true" oninput="updateLandingDemoSlot('${key}', 'name', this.innerText)"
+            class="ai-node-name font-bold text-[10px] sm:text-[11px] ${nameColor} mt-1.5 text-center leading-tight w-full truncate px-0.5">
+            ${escapeHtml(item.name)}
+          </div>
+          <div contenteditable="true" oninput="updateLandingDemoSlot('${key}', 'year', this.innerText)"
+            class="ai-node-year text-[8px] sm:text-[9px] ${yearColor} text-center w-full truncate px-0.5">
+            ${escapeHtml(item.year)}
+          </div>
+        `;
+      });
+
+      lucide.createIcons();
+      requestAnimationFrame(() => drawLandingDemoConnectors());
+    }
+
+    function drawLandingDemoConnectors() {
+      const svg = document.getElementById('ldemo-connectors-svg');
+      const wrapper = document.getElementById('ldemo-diagram-wrapper');
+      if (!svg || !wrapper) return;
+
+      const wrapRect = wrapper.getBoundingClientRect();
+      if (wrapRect.width === 0) return;
+
+      const lineColor = activeLandingDemoStyle === 'modern'
+        ? '#10b981'
+        : (activeLandingDemoStyle === 'vintage' ? '#78350f' : '#b45309');
+
+      const getBox = (id) => {
+        const el = document.getElementById(id);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return {
+          cx: r.left - wrapRect.left + r.width / 2,
+          top: r.top - wrapRect.top,
+          bottom: r.bottom - wrapRect.top
+        };
+      };
+
+      const kakek = getBox('ldemo-card-kakek');
+      const nenek = getBox('ldemo-card-nenek');
+      const ayah = getBox('ldemo-card-ayah');
+      const ibu = getBox('ldemo-card-ibu');
+      const putra = getBox('ldemo-card-putra');
+      const istri = getBox('ldemo-card-istri');
+      const c1 = getBox('ldemo-card-cucu1');
+      const c2 = getBox('ldemo-card-cucu2');
+      const c3 = getBox('ldemo-card-cucu3');
+
+      if (!kakek || !nenek || !ayah || !ibu || !putra || !istri || !c1 || !c2 || !c3) return;
+
+      let paths = '';
+
+      // 1. Kakek-Nenek -> Ayah-Ibu
+      const mid12X = (kakek.cx + nenek.cx) / 2;
+      const mid12Y = (kakek.bottom + ayah.top) / 2;
+      paths += `<path d="M ${mid12X} ${kakek.bottom - 10} L ${mid12X} ${mid12Y}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+      paths += `<path d="M ${ayah.cx} ${mid12Y} L ${ibu.cx} ${mid12Y}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+      paths += `<path d="M ${ayah.cx} ${mid12Y} L ${ayah.cx} ${ayah.top}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+      paths += `<path d="M ${ibu.cx} ${mid12Y} L ${ibu.cx} ${ibu.top}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+
+      // 2. Ayah-Ibu -> Putra-Istri
+      const mid23X = (ayah.cx + ibu.cx) / 2;
+      const mid23Y = (ayah.bottom + putra.top) / 2;
+      paths += `<path d="M ${mid23X} ${ayah.bottom - 10} L ${mid23X} ${mid23Y}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+      paths += `<path d="M ${putra.cx} ${mid23Y} L ${istri.cx} ${mid23Y}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+      paths += `<path d="M ${putra.cx} ${mid23Y} L ${putra.cx} ${putra.top}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+      paths += `<path d="M ${istri.cx} ${mid23Y} L ${istri.cx} ${istri.top}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+
+      // 3. Putra-Istri -> 3 Cucu
+      const mid34X = (putra.cx + istri.cx) / 2;
+      const mid34Y = (putra.bottom + c1.top) / 2;
+      paths += `<path d="M ${mid34X} ${putra.bottom - 10} L ${mid34X} ${mid34Y}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+      paths += `<path d="M ${c1.cx} ${mid34Y} L ${c3.cx} ${mid34Y}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+      paths += `<path d="M ${c1.cx} ${mid34Y} L ${c1.cx} ${c1.top}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+      paths += `<path d="M ${c2.cx} ${mid34Y} L ${c2.cx} ${c2.top}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+      paths += `<path d="M ${c3.cx} ${mid34Y} L ${c3.cx} ${c3.top}" stroke="${lineColor}" stroke-width="2" fill="none" />`;
+
+      svg.innerHTML = paths;
+    }
+
+    // --- UI HELPERS & EKSPOR ULTRA-HD (BERLAKU UNTUK SILSILAH & STUDIO FOTO) ---
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabId;
+        btn.classList.toggle('bg-white', isTarget);
+        btn.classList.toggle('text-amber-700', isTarget);
+        btn.classList.toggle('font-bold', isTarget);
+        btn.classList.toggle('shadow-xs', isTarget);
+        btn.classList.toggle('border', isTarget);
+        btn.classList.toggle('border-slate-200', isTarget);
+        btn.classList.toggle('text-slate-600', !isTarget);
+      });
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('customizer-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const isClosed = sidebar.classList.contains('-translate-x-full');
+      if (isClosed) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function changeZoom(delta) {
+      currentZoom = Math.min(1.4, Math.max(0.45, Number((currentZoom + delta).toFixed(2))));
+      document.getElementById('zoom-stage').style.transform = `scale(${currentZoom})`;
+      document.getElementById('zoom-label').textContent = Math.round(currentZoom * 100) + '%';
+      if (currentStudioMode === 'tree') {
+        requestAnimationFrame(() => drawTreeConnectors());
+      }
+    }
+
+    function checkInitialLandingVisibility() {
+      const landing = document.getElementById('landing-auth-screen');
+      if (!landing) return;
+      const user = getCurrentUser();
+      if (user) {
+        landing.classList.add('hidden');
+        requestAnimationFrame(() => drawTreeConnectors());
+      } else {
+        landing.classList.remove('hidden');
+        requestAnimationFrame(() => drawLandingDemoConnectors());
+      }
+      lucide.createIcons();
+    }
+
+    function closeExportModal() {
+      const modal = document.getElementById('export-hd-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateExportPreviewInfo() {
+      const selected = document.querySelector('input[name="export-scale"]:checked');
+      const scaleVal = selected ? Number(selected.value) : 4;
+      const captureArea = getActiveCaptureElement();
+      const baseW = captureArea.offsetWidth || 900;
+      const baseH = captureArea.offsetHeight || 750;
+      const estW = Math.round(baseW * scaleVal);
+      const estH = Math.round(baseH * scaleVal);
+      document.getElementById('export-pixel-estimate').textContent = `${estW.toLocaleString('id-ID')} × ${estH.toLocaleString('id-ID')} px`;
+    }
+
+    async function executeHighResExport(mode) {
+      const selected = document.querySelector('input[name="export-scale"]:checked');
+      const scaleVal = selected ? Number(selected.value) : 4;
+
+      const btnPng = document.getElementById('btn-run-png');
+      const btnPrint = document.getElementById('btn-run-print');
+      const progressWrap = document.getElementById('export-progress-wrap');
+      const progressText = document.getElementById('export-progress-text');
+
+      btnPng.disabled = true;
+      btnPrint.disabled = true;
+      progressWrap.classList.remove('hidden');
+      progressText.textContent = mode === 'png'
+        ? `Merender gambar Ultra-HD (${scaleVal}x)...`
+        : `Menyiapkan dokumen cetak resolusi tinggi (${scaleVal}x)...`;
+
+      const stage = document.getElementById('zoom-stage');
+      const prevTransform = stage.style.transform;
+      const prevZoom = currentZoom;
+
+      currentZoom = 1;
+      stage.style.transform = 'scale(1)';
+      if (currentStudioMode === 'tree') {
+        drawTreeConnectors();
+      }
+
+      const captureArea = getActiveCaptureElement();
+      const hiddenEls = captureArea.querySelectorAll('.no-print');
+      hiddenEls.forEach(el => el.style.display = 'none');
+
+      const isTreeMode = currentStudioMode === 'tree';
+      const prevRadius = captureArea.style.borderRadius;
+      const prevBorder = captureArea.style.border;
+      if (isTreeMode) {
+        captureArea.style.borderRadius = '0px';
+        captureArea.style.border = 'none';
+      }
+
+      try {
+        await new Promise(r => setTimeout(r, 180));
+
+        const maxSafeSide = 14000;
+        const rawW = captureArea.offsetWidth;
+        const rawH = captureArea.offsetHeight;
+        let effectiveScale = scaleVal;
+        if (rawW * effectiveScale > maxSafeSide) effectiveScale = maxSafeSide / rawW;
+        if (rawH * effectiveScale > maxSafeSide) effectiveScale = Math.min(effectiveScale, maxSafeSide / rawH);
+
+        const bgCol = isTreeMode ? appState.styles.canvasBg : appState.portraitStudio.matColor;
+
+        const canvas = await html2canvas(captureArea, {
+          scale: effectiveScale,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: bgCol,
+          logging: false,
+          imageTimeout: 0
+        });
+
+        const dataUrl = canvas.toDataURL('image/png', 1.0);
+        const docTitle = isTreeMode ? appState.meta.title : appState.portraitStudio.title;
+
+        if (mode === 'png') {
+          const link = document.createElement('a');
+          const slug = (docTitle || 'bingkai-keluarga').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          link.download = `${slug}-UltraHD-${scaleVal}x.png`;
+          link.href = dataUrl;
+          link.click();
+          showToast(`Berhasil! Gambar Ultra-HD (${canvas.width}×${canvas.height} px) diunduh.`);
+          closeExportModal();
+        } else {
+          const printWin = window.open('', '_blank');
+          if (printWin) {
+            const isLandscape = canvas.width >= canvas.height;
+            printWin.document.write(`
+              <!DOCTYPE html>
+              <html lang="id">
+              <head>
+                <title>Cetak Bingkai Keluarga - ${escapeHtml(docTitle)}</title>
+                <style>
+                  * { margin: 0; padding: 0; box-sizing: border-box; }
+                  body {
+                    background: #ffffff;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-height: 100vh;
+                  }
+                  img {
+                    max-width: 100%;
+                    max-height: 100vh;
+                    width: auto;
+                    height: auto;
+                    display: block;
+                    object-fit: contain;
+                  }
+                  @page {
+                    size: ${isLandscape ? 'landscape' : 'portrait'};
+                    margin: 5mm;
+                  }
+                  @media print {
+                    body { min-height: auto; }
+                    img { max-height: 98vh; width: 100%; }
+                  }
+                </style>
+              </head>
+              <body>
+                <img id="print-img" src="${dataUrl}" alt="Cetak Resolusi Tinggi" />
+                <script>
+                  const img = document.getElementById('print-img');
+                  img.onload = function() {
+                    setTimeout(function() {
+                      window.focus();
+                      window.print();
+                    }, 300);
+                  };
+                <\/script>
+              </body>
+              </html>
+            `);
+            printWin.document.close();
+            closeExportModal();
+          } else {
+            closeExportModal();
+            window.print();
+          }
+        }
+      } catch (err) {
+        console.error('Error saat ekspor HD:', err);
+        showToast('Ukuran terlalu besar untuk memori perangkat, coba skala 4x.');
+      } finally {
+        hiddenEls.forEach(el => el.style.display = '');
+        if (isTreeMode) {
+          captureArea.style.borderRadius = prevRadius;
+          captureArea.style.border = prevBorder;
+        }
+        currentZoom = prevZoom;
+        stage.style.transform = prevTransform;
+        if (isTreeMode) {
+          drawTreeConnectors();
+        }
+
+        btnPng.disabled = false;
+        btnPrint.disabled = false;
+        progressWrap.classList.add('hidden');
+      }
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      Object.keys(highResPhotoMemory).forEach(k => delete highResPhotoMemory[k]);
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      syncControlsWithState();
+      syncPortraitControlsWithState();
+      applyStylesToDOM();
+      renderAll();
+      renderPortraitStudio();
+      closeResetModal();
+      showToast('Semua pengaturan dikembalikan ke awal');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
