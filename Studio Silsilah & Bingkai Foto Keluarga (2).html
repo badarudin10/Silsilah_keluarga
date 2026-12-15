@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Silsilah & Bingkai Foto Keluarga</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@0,500;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #fdfbf7;
+      --title-color: #78350f;
+      --name-color: #1c1917;
+      --sub-color: #57534e;
+      --line-color: #b45309;
+      --frame-color: #d97706;
+      --box-w: 136px;
+      --box-h: 164px;
+      --title-size: 30px;
+      --name-size: 13px;
+      --font-family: 'Playfair Display', serif;
+      --gap-x: 28px;
+      --gap-y: 44px;
+      --couple-gap: 12px;
+      --pattern-opacity: 0.22;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Corak Latar Belakang */
+    .pat-none { background-image: none; }
+    .pat-parchment {
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(180, 83, 9, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(120, 53, 15, 0.18) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(180, 83, 9, 0.05) 0px, rgba(180, 83, 9, 0.05) 2px, transparent 2px, transparent 8px);
+    }
+    .pat-batik {
+      background-size: 48px 48px;
+      background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2392400e' stroke-width='1.2'%3E%3Ccircle cx='24' cy='24' r='16'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3Cpath d='M24 0v8M24 40v8M0 24h8M40 24h8M7 7l6 6M35 35l6 6M41 7l-6 6M13 35l-6 6'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .pat-botanical {
+      background-size: 60px 60px;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2315803d' stroke-width='1.3'%3E%3Cpath d='M15 45c0-14 10-24 24-24 0 14-10 24-24 24z'/%3E%3Cpath d='M15 45L39 21'/%3E%3Ccircle cx='46' cy='46' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .pat-marble {
+      background-image:
+        radial-gradient(ellipse at 20% 30%, rgba(148, 163, 184, 0.35), transparent 55%),
+        linear-gradient(125deg, transparent 35%, rgba(148, 163, 184, 0.3) 48%, rgba(255, 255, 255, 0.7) 50%, transparent 62%);
+    }
+    .pat-wood {
+      background-size: 100% 24px;
+      background-image: repeating-linear-gradient(0deg, rgba(120, 53, 15, 0.14) 0px, rgba(120, 53, 15, 0.04) 6px, rgba(69, 26, 3, 0.16) 12px, rgba(120, 53, 15, 0.14) 24px);
+    }
+    .pat-grid {
+      background-size: 26px 26px;
+      background-image:
+        linear-gradient(to right, rgba(100, 116, 139, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(100, 116, 139, 0.25) 1px, transparent 1px);
+    }
+    .pat-dots {
+      background-size: 20px 20px;
+      background-image: radial-gradient(rgba(100, 116, 139, 0.4) 1.6px, transparent 1.6px);
+    }
+    .pat-gradient {
+      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(148, 163, 184, 0.22) 50%, rgba(30, 41, 59, 0.18) 100%);
+    }
+
+    /* Gaya Bingkai Silsilah */
+    .fstyle-classic { border: 4px double var(--frame-color); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+    .fstyle-modern { border: 3px solid var(--frame-color); border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+    .fstyle-wood { border: 6px ridge var(--frame-color); border-radius: 8px; box-shadow: 0 6px 14px rgba(69,26,3,0.22); }
+    .fstyle-polaroid { border: 4px solid #ffffff; border-bottom-width: 20px; border-radius: 4px; box-shadow: 0 8px 18px rgba(0,0,0,0.16); }
+    .fstyle-circle { border: 4px solid var(--frame-color); border-radius: 9999px; box-shadow: 0 5px 14px rgba(0,0,0,0.12); }
+    .fstyle-rounded { border: 4px solid var(--frame-color); border-radius: 26px; box-shadow: 0 5px 14px rgba(0,0,0,0.12); }
+    .fstyle-vintage { border: 3px dashed var(--frame-color); outline: 3px solid var(--frame-color); outline-offset: 2px; border-radius: 12px; }
+    .fstyle-borderless { border: 0; border-radius: 12px; box-shadow: 0 6px 14px rgba(0,0,0,0.14); }
+
+    /* Gaya Bingkai Mewah Mode Foto Pribadi & Keluarga Besar */
+    .lux-royal-gold { border: 14px ridge #d97706; box-shadow: 0 20px 42px rgba(0,0,0,0.25), inset 0 0 0 3px #fef3c7; border-radius: 8px; }
+    .lux-teak-wood { border: 16px ridge #78350f; box-shadow: 0 20px 42px rgba(45,18,4,0.3), inset 0 0 0 2px #b45309; border-radius: 8px; }
+    .lux-gallery-black { border: 14px solid #18181b; box-shadow: 0 18px 38px rgba(0,0,0,0.26); border-radius: 2px; }
+    .lux-gallery-white { border: 14px solid #ffffff; box-shadow: 0 16px 36px rgba(15,23,42,0.18), inset 0 0 0 2px #e2e8f0; border-radius: 4px; }
+    .lux-bronze-double { border: 12px double #92400e; box-shadow: 0 18px 38px rgba(0,0,0,0.22), inset 0 0 0 3px #fde68a; border-radius: 12px; }
+    .lux-imperial-silver { border: 14px ridge #94a3b8; box-shadow: 0 18px 38px rgba(15,23,42,0.22), inset 0 0 0 3px #f8fafc; border-radius: 6px; }
+    .lux-antique-brass { border: 12px groove #b45309; outline: 3px solid #78350f; outline-offset: 3px; border-radius: 14px; }
+    .lux-frameless { border: 0; box-shadow: 0 22px 44px rgba(0,0,0,0.24); border-radius: 16px; }
+
+    /* Filter Foto Studio */
+    .flt-normal { filter: none; }
+    .flt-warm { filter: contrast(1.05) saturate(1.15) sepia(0.14) brightness(1.03); }
+    .flt-bw { filter: grayscale(1) contrast(1.18) brightness(1.02); }
+    .flt-crisp { filter: contrast(1.12) saturate(1.12) brightness(1.04); }
+    .flt-sepia { filter: sepia(0.35) contrast(1.08) brightness(0.98); }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.15s ease;
+    }
+    [contenteditable="true"]:hover { background-color: rgba(148, 163, 184, 0.18); }
+    [contenteditable="true"]:focus {
+      background-color: #ffffff;
+      color: #0f172a !important;
+      box-shadow: 0 0 0 2px #d97706;
+      padding: 0 4px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. HALAMAN AWAL: FORM DAFTAR/LOGIN + TEMPLATE KOSONG INTERAKTIF       -->
+  <!-- ===================================================================== -->
+  <section id="auth-screen" class="min-h-screen bg-gradient-to-br from-stone-950 via-stone-900 to-amber-950 flex items-center justify-center p-3 sm:p-6">
+    <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start my-auto">
+
+      <!-- KOLOM KIRI: KARTU DAFTAR / MASUK AKUN -->
+      <div class="lg:col-span-4 bg-white rounded-3xl shadow-2xl border border-amber-200/30 overflow-hidden">
+        <div class="bg-gradient-to-r from-amber-600 via-amber-700 to-stone-900 px-6 py-5 text-white">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center border border-white/20 shrink-0">
+              <svg class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-200 block">Studio Warisan Keluarga</span>
+              <h1 id="auth-card-heading" class="text-lg font-bold leading-tight">Daftar Akun Studio</h1>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4">
+          <!-- Tab Switcher Daftar vs Masuk -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200">
+            <button type="button" id="btn-tab-register"
+              class="py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition cursor-pointer">
+              Daftar Akun Baru
+            </button>
+            <button type="button" id="btn-tab-login"
+              class="py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Masuk (Login)
+            </button>
+          </div>
+
+          <form id="main-auth-form" class="space-y-3.5 text-xs">
+            <div>
+              <label for="input-auth-username" class="block font-bold text-slate-700 mb-1">Username</label>
+              <input type="text" id="input-auth-username" required minlength="3" placeholder="Contoh: BudiWijaya"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none transition" />
+            </div>
+
+            <div>
+              <label for="input-auth-email" class="block font-bold text-slate-700 mb-1">Email</label>
+              <input type="email" id="input-auth-email" required placeholder="nama@email.com"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none transition" />
+            </div>
+
+            <div>
+              <label for="input-auth-password" class="block font-bold text-slate-700 mb-1">Password</label>
+              <div class="relative">
+                <input type="password" id="input-auth-password" required minlength="4" placeholder="Minimal 4 karakter"
+                  class="w-full pl-3.5 pr-14 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none transition" />
+                <button type="button" id="btn-toggle-pwd"
+                  class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 text-[11px] font-bold text-amber-700 hover:text-amber-900 cursor-pointer">
+                  Lihat
+                </button>
+              </div>
+            </div>
+
+            <div id="auth-error-banner" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold"></div>
+
+            <button type="submit" id="btn-auth-submit"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold text-xs shadow-lg transition cursor-pointer">
+              Daftar & Buka Studio Silsilah
+            </button>
+          </form>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 space-y-1 text-[11px] text-amber-950">
+            <div class="font-bold text-amber-800">Fitur Lengkap Studio:</div>
+            <ul class="space-y-1 text-stone-700">
+              <li>• <strong>Pohon Silsilah Keluarga</strong> (Generasi tanpa batas)</li>
+              <li>• <strong>Studio Foto Pribadi & Keluarga Besar</strong> (Bingkai mewah + plakat nama)</li>
+              <li>• <strong>Cetak Ultra-HD 300 DPI</strong> (Anti pecah untuk pigura besar)</li>
+            </ul>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+            <span class="text-slate-500">Ingin langsung mencoba editor?</span>
+            <button type="button" id="btn-demo-login" class="font-bold text-amber-700 hover:text-amber-900 underline underline-offset-2 cursor-pointer">
+              Masuk Akun Demo →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN: TEMPLATE SILSILAH KOSONG INTERAKTIF (4 GENERASI) -->
+      <div class="lg:col-span-8 space-y-3 w-full">
+        <!-- Bilah Kontrol Gaya & Uji Coba Cepat -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-200 text-[11px] font-bold">
+            Uji Coba Langsung: Ketuk Kotak Foto untuk Unggah & Ketuk Teks untuk Edit
+          </span>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Pemilih Gaya -->
+            <div class="flex items-center gap-1 bg-white/10 p-1 rounded-xl border border-white/15">
+              <button type="button" data-theme="keraton"
+                class="landing-theme-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 text-stone-950 shadow-xs transition cursor-pointer">
+                Klasik Keraton Emas
+              </button>
+              <button type="button" data-theme="modern"
+                class="landing-theme-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-stone-200 hover:bg-white/10 transition cursor-pointer">
+                Modern Studio
+              </button>
+              <button type="button" data-theme="vintage"
+                class="landing-theme-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-stone-200 hover:bg-white/10 transition cursor-pointer">
+                Vintage Warisan
+              </button>
+            </div>
+
+            <!-- Tombol Isi Foto Contoh Otomatis -->
+            <button type="button" id="btn-fill-sample"
+              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shadow-sm transition cursor-pointer">
+              Isi Foto Contoh Otomatis
+            </button>
+
+            <!-- Tombol Kosongkan Semua -->
+            <button type="button" id="btn-clear-sample"
+              class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-rose-600 text-white border border-white/20 text-[11px] font-semibold transition cursor-pointer">
+              Kosongkan Semua
+            </button>
+          </div>
+        </div>
+
+        <!-- Kartu Pohon Silsilah 4 Generasi -->
+        <div id="landing-tree-card" class="rounded-3xl p-4 sm:p-6 shadow-2xl border-2 border-amber-500/40 relative overflow-hidden transition-colors duration-300" style="background-color: #fdf8ee;">
+          <div id="landing-tree-pattern" class="absolute inset-0 opacity-20 pointer-events-none pat-parchment"></div>
+
+          <div class="relative z-10 flex flex-col items-center w-full">
+            <div class="text-center mb-4">
+              <span id="landing-tree-sub" class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-amber-800 block">
+                Template Kosong Interaktif • Otomatis Tersimpan ke Studio Editor
+              </span>
+              <h2 id="landing-tree-title" contenteditable="true"
+                class="text-lg sm:text-2xl font-bold text-amber-950 mt-0.5 px-2" style="font-family: 'Playfair Display', serif;">
+                Silsilah Keluarga Besar Anda
+              </h2>
+            </div>
+
+            <!-- Wadah Diagram 4 Generasi -->
+            <div id="landing-diagram-box" class="relative w-full flex flex-col items-center gap-5 sm:gap-6">
+              <!-- Lapisan Garis SVG Penghubung di Belakang -->
+              <svg id="landing-svg-lines" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible;"></svg>
+
+              <!-- Baris 1: Kakek & Nenek -->
+              <div style="position:relative;z-index:10;" class="flex items-center justify-center gap-2 sm:gap-4">
+                <div id="slot-kakek" class="w-[104px] sm:w-28"></div>
+                <div class="w-6 h-6 rounded-full bg-amber-100 border border-amber-500 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0">♥</div>
+                <div id="slot-nenek" class="w-[104px] sm:w-28"></div>
+              </div>
+
+              <!-- Baris 2: Ayah & Ibu -->
+              <div style="position:relative;z-index:10;" class="flex items-center justify-center gap-2 sm:gap-4">
+                <div id="slot-ayah" class="w-[104px] sm:w-28"></div>
+                <div class="w-6 h-6 rounded-full bg-amber-100 border border-amber-500 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0">♥</div>
+                <div id="slot-ibu" class="w-[104px] sm:w-28"></div>
+              </div>
+
+              <!-- Baris 3: Putra & Menantu -->
+              <div style="position:relative;z-index:10;" class="flex items-center justify-center gap-2 sm:gap-4">
+                <div id="slot-putra" class="w-[104px] sm:w-28"></div>
+                <div class="w-6 h-6 rounded-full bg-amber-100 border border-amber-500 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0">♥</div>
+                <div id="slot-istri" class="w-[104px] sm:w-28"></div>
+              </div>
+
+              <!-- Baris 4: 3 Cucu -->
+              <div style="position:relative;z-index:10;" class="grid grid-cols-3 gap-2 sm:gap-4 w-full max-w-md">
+                <div id="slot-cucu1"></div>
+                <div id="slot-cucu2"></div>
+                <div id="slot-cucu3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. RUANG STUDIO EDITOR UTAMA (SETELAH MASUK / DAFTAR)                 -->
+  <!-- ===================================================================== -->
+  <div id="app-workspace" class="hidden flex-1 flex flex-col h-screen overflow-hidden">
+    <!-- Top Header -->
+    <header class="no-print bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 z-30 shadow-xs">
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="btn-mobile-drawer" class="lg:hidden px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+          Menu Edit
+        </button>
+        <div>
+          <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">Studio Silsilah & Bingkai Foto Keluarga</h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Kustomisasi Bebas & Ekspor Cetak Ultra-HD 300 DPI</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher: 1. Pohon Silsilah vs 2. Foto Pribadi & Keluarga Besar -->
+      <div class="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200">
+        <button type="button" id="btn-mode-tree"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-amber-800 shadow-xs transition cursor-pointer">
+          1. Pohon Silsilah Keluarga
+        </button>
+        <button type="button" id="btn-mode-portrait"
+          class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+          2. Foto Pribadi & Keluarga Besar
+        </button>
+      </div>
+
+      <!-- Status Akun + Ekspor + Keluar -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="account-status-badge" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900">
+          Akun: Tamu
+        </div>
+        <button type="button" id="btn-open-export"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-sm transition cursor-pointer">
+          Ekspor & Cetak HD
+        </button>
+        <button type="button" id="btn-logout"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 border border-slate-200 transition cursor-pointer">
+          Keluar
+        </button>
+      </div>
+    </header>
+
+    <!-- Area Kerja: Sidebar Kiri + Kanvas Kanan -->
+    <div class="flex-1 flex overflow-hidden relative">
+      <div id="drawer-backdrop" class="no-print fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+      <!-- SIDEBAR KONTROL -->
+      <aside id="editor-sidebar" class="no-print fixed lg:static inset-y-0 left-0 z-40 w-80 sm:w-[350px] bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+
+        <!-- PANEL KONTROL MODE 1: POHON SILSILAH -->
+        <div id="sidebar-panel-tree" class="flex-1 flex flex-col overflow-hidden">
+          <div class="p-2 border-b border-slate-200 bg-slate-50 grid grid-cols-4 gap-1">
+            <button type="button" data-edtab="edtab-layout" class="edtab-btn py-2 rounded-lg text-[11px] font-bold bg-white text-amber-800 border border-slate-200 shadow-xs cursor-pointer">Posisi</button>
+            <button type="button" data-edtab="edtab-frame" class="edtab-btn py-2 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">Bingkai</button>
+            <button type="button" data-edtab="edtab-bg" class="edtab-btn py-2 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">Latar</button>
+            <button type="button" data-edtab="edtab-gen" class="edtab-btn py-2 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">Generasi</button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-4 space-y-5 text-xs">
+            <!-- TAB POSISI & JARAK -->
+            <div id="edtab-layout" class="edtab-content space-y-4">
+              <div>
+                <label class="font-bold text-slate-800 uppercase tracking-wider block mb-2">Arah Alur Silsilah (Orientasi)</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-orient="vertical" class="orient-btn p-2.5 rounded-xl border-2 border-amber-600 bg-amber-50 font-bold text-amber-900 cursor-pointer">Vertikal (Atas-Bawah)</button>
+                  <button type="button" data-orient="horizontal" class="orient-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white font-semibold text-slate-700 cursor-pointer">Horizontal (Kiri-Kanan)</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="font-bold text-slate-800 uppercase tracking-wider block mb-2">Susunan Kotak Dalam Generasi</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-flow="row" class="flow-btn py-2 px-2 rounded-xl border-2 border-amber-600 bg-amber-50 font-bold text-amber-900 cursor-pointer">Sejajar Horizontal</button>
+                  <button type="button" data-flow="column" class="flow-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white font-semibold text-slate-700 cursor-pointer">Menumpuk Vertikal</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="font-bold text-slate-800 uppercase tracking-wider block mb-2">Perataan Silsilah Tidak Lengkap</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" data-align="center" class="align-btn py-2 rounded-xl border-2 border-amber-600 bg-amber-50 font-bold text-amber-900 cursor-pointer">Tengah</button>
+                  <button type="button" data-align="flex-start" class="align-btn py-2 rounded-xl border-2 border-slate-200 bg-white font-semibold text-slate-700 cursor-pointer">Rata Awal</button>
+                  <button type="button" data-align="space-around" class="align-btn py-2 rounded-xl border-2 border-slate-200 bg-white font-semibold text-slate-700 cursor-pointer">Merata</button>
+                </div>
+              </div>
+
+              <div class="bg-amber-50/80 p-3.5 rounded-xl border border-amber-200 space-y-3">
+                <div class="font-bold text-amber-900 uppercase tracking-wider">Jarak Kotak Frame</div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>Jarak Horizontal Antar Kotak</span><span id="lbl-gap-x" class="font-bold text-amber-700">28px</span></div>
+                  <input type="range" id="rng-gap-x" min="10" max="120" value="28" class="w-full accent-amber-600 cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>Jarak Vertikal Antar Generasi</span><span id="lbl-gap-y" class="font-bold text-amber-700">44px</span></div>
+                  <input type="range" id="rng-gap-y" min="20" max="140" value="44" class="w-full accent-amber-600 cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>Jarak Antar Pasangan</span><span id="lbl-couple-gap" class="font-bold text-amber-700">12px</span></div>
+                  <input type="range" id="rng-couple-gap" min="4" max="40" value="12" class="w-full accent-amber-600 cursor-pointer" />
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB BINGKAI, UKURAN & HURUF -->
+            <div id="edtab-frame" class="edtab-content hidden space-y-4">
+              <div>
+                <label class="font-bold text-slate-800 uppercase tracking-wider block mb-2">Model Bingkai Foto (8 Pilihan)</label>
+                <div id="tree-frame-grid" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700">Warna Bingkai</span>
+                  <input type="color" id="col-frame" value="#d97706" class="w-8 h-7 rounded cursor-pointer border border-slate-300" />
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>Lebar Kotak Frame</span><span id="lbl-box-w" class="font-bold text-amber-700">136px</span></div>
+                  <input type="range" id="rng-box-w" min="90" max="280" value="136" class="w-full accent-amber-600 cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>Tinggi Kotak Frame</span><span id="lbl-box-h" class="font-bold text-amber-700">164px</span></div>
+                  <input type="range" id="rng-box-h" min="90" max="300" value="164" class="w-full accent-amber-600 cursor-pointer" />
+                </div>
+                <div class="grid grid-cols-4 gap-1 pt-1">
+                  <button type="button" data-ratio="140x140" class="ratio-btn py-1.5 bg-white border border-slate-300 rounded-lg font-semibold hover:bg-amber-50 cursor-pointer">1:1</button>
+                  <button type="button" data-ratio="132x176" class="ratio-btn py-1.5 bg-white border border-slate-300 rounded-lg font-semibold hover:bg-amber-50 cursor-pointer">3:4</button>
+                  <button type="button" data-ratio="176x132" class="ratio-btn py-1.5 bg-white border border-slate-300 rounded-lg font-semibold hover:bg-amber-50 cursor-pointer">4:3</button>
+                  <button type="button" data-ratio="124x164-circle" class="ratio-btn py-1.5 bg-white border border-slate-300 rounded-lg font-semibold hover:bg-amber-50 cursor-pointer">Oval</button>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <label class="font-bold text-slate-800 uppercase tracking-wider block">Gaya & Warna Teks</label>
+                <select id="sel-font-family" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 font-medium">
+                  <option value="'Playfair Display', serif">Playfair Display (Klasik Mewah)</option>
+                  <option value="'Cinzel', serif">Cinzel (Ukiran Kerajaan)</option>
+                  <option value="'Great Vibes', cursive">Great Vibes (Kaligrafi Latin)</option>
+                  <option value="'Lora', serif">Lora (Serif Tradisional)</option>
+                  <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern)</option>
+                  <option value="'Montserrat', sans-serif">Montserrat (Tegas Modern)</option>
+                </select>
+                <div class="grid grid-cols-3 gap-2">
+                  <label class="flex flex-col items-center bg-slate-50 p-2 rounded-xl border border-slate-200">
+                    <span class="text-[10px] font-semibold mb-1">Judul</span>
+                    <input type="color" id="col-title" value="#78350f" class="w-7 h-6 cursor-pointer" />
+                  </label>
+                  <label class="flex flex-col items-center bg-slate-50 p-2 rounded-xl border border-slate-200">
+                    <span class="text-[10px] font-semibold mb-1">Nama</span>
+                    <input type="color" id="col-name" value="#1c1917" class="w-7 h-6 cursor-pointer" />
+                  </label>
+                  <label class="flex flex-col items-center bg-slate-50 p-2 rounded-xl border border-slate-200">
+                    <span class="text-[10px] font-semibold mb-1">Tahun</span>
+                    <input type="color" id="col-sub" value="#57534e" class="w-7 h-6 cursor-pointer" />
+                  </label>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>Ukuran Judul Utama</span><span id="lbl-title-size" class="font-bold text-amber-700">30px</span></div>
+                  <input type="range" id="rng-title-size" min="20" max="52" value="30" class="w-full accent-amber-600 cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>Ukuran Teks Nama</span><span id="lbl-name-size" class="font-bold text-amber-700">13px</span></div>
+                  <input type="range" id="rng-name-size" min="11" max="22" value="13" class="w-full accent-amber-600 cursor-pointer" />
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB LATAR & CORAK -->
+            <div id="edtab-bg" class="edtab-content hidden space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="font-bold text-slate-800 uppercase tracking-wider">Warna Latar Belakang</label>
+                  <input type="color" id="col-bg" value="#fdfbf7" class="w-7 h-7 rounded cursor-pointer border border-slate-300" />
+                </div>
+                <div id="bg-color-swatches" class="grid grid-cols-5 gap-2"></div>
+              </div>
+
+              <div>
+                <label class="font-bold text-slate-800 uppercase tracking-wider block mb-2">Corak Latar Belakang (9 Pilihan)</label>
+                <div id="bg-pattern-grid" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1"><span>Kepekatan Corak</span><span id="lbl-pat-opacity" class="font-bold text-amber-700">22%</span></div>
+                <input type="range" id="rng-pat-opacity" min="0" max="100" value="22" class="w-full accent-amber-600 cursor-pointer" />
+              </div>
+
+              <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-700">Warna Garis Pohon</span>
+                <input type="color" id="col-line" value="#b45309" class="w-8 h-7 rounded cursor-pointer border border-slate-300" />
+              </div>
+            </div>
+
+            <!-- TAB KELOLA GENERASI -->
+            <div id="edtab-gen" class="edtab-content hidden space-y-4">
+              <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 space-y-2">
+                <div class="font-bold text-blue-900">Tambah Generasi Tanpa Batas</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btn-add-gen-top" class="py-2 px-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-[11px] cursor-pointer">+ Generasi Atas</button>
+                  <button type="button" id="btn-add-gen-bottom" class="py-2 px-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-[11px] cursor-pointer">+ Generasi Bawah</button>
+                </div>
+              </div>
+              <div id="gen-manager-list" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL KONTROL MODE 2: FOTO PRIBADI & KELUARGA BESAR -->
+        <div id="sidebar-panel-portrait" class="hidden flex-1 flex flex-col overflow-hidden">
+          <div class="p-3 border-b border-slate-200 bg-emerald-50 font-bold text-xs text-emerald-950 uppercase tracking-wider">
+            Pengaturan Bingkai Foto Pribadi & Keluarga
+          </div>
+          <div class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
+            <div>
+              <label class="font-bold text-slate-800 uppercase tracking-wider block mb-2">Model Susunan Foto</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-playout="single-portrait" class="playout-btn p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 font-bold text-left cursor-pointer">1 Foto Potret (3:4)</button>
+                <button type="button" data-playout="family-landscape" class="playout-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white font-semibold text-left cursor-pointer">1 Keluarga Besar (4:3)</button>
+                <button type="button" data-playout="collage-3" class="playout-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white font-semibold text-left cursor-pointer">Kolase 3 Foto Utama</button>
+                <button type="button" data-playout="collage-4" class="playout-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white font-semibold text-left cursor-pointer">Galeri 4 Foto (2×2)</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="font-bold text-slate-800 uppercase tracking-wider block mb-2">Bingkai Pigura Besar (8 Model)</label>
+              <div id="portrait-frame-grid" class="grid grid-cols-2 gap-1.5"></div>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-3">
+              <div>
+                <div class="flex justify-between mb-1"><span>Lebar Lis Dalam (Matboard)</span><span id="lbl-p-mat" class="font-bold text-emerald-700">24px</span></div>
+                <input type="range" id="rng-p-mat" min="0" max="60" value="24" class="w-full accent-emerald-600 cursor-pointer" />
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-slate-700">Warna Lis / Latar Pigura</span>
+                <input type="color" id="col-p-mat" value="#fdfbf7" class="w-8 h-7 rounded cursor-pointer border border-slate-300" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Efek Warna Foto Studio</label>
+                <select id="sel-p-filter" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5">
+                  <option value="flt-normal">Asli (Natural Tajam)</option>
+                  <option value="flt-warm">Hangat Klasik (Warm Studio)</option>
+                  <option value="flt-crisp">Cerah Studio (Ultra Crisp)</option>
+                  <option value="flt-bw">Hitam Putih Elegan</option>
+                  <option value="flt-sepia">Sepia Antik</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-amber-900 uppercase tracking-wider">Plakat Nama Bawah Foto</span>
+                <label class="flex items-center gap-1 cursor-pointer">
+                  <input type="checkbox" id="chk-p-plaque" checked class="accent-amber-600" />
+                  <span>Tampil</span>
+                </label>
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Judul Utama Plakat</label>
+                <input type="text" id="inp-p-title" value="Keluarga Besar Wijaya" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Daftar Nama Anggota Keluarga</label>
+                <textarea id="inp-p-names" rows="2" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5">H. Ahmad Wijaya • Hj. Siti Rahmawati • Budi Santoso • Ratna Kusuma</textarea>
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Tahun / Momen Kenangan</label>
+                <input type="text" id="inp-p-year" value="Abadi Dalam Kenangan • 2026" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- AREA KANVAS UTAMA -->
+      <main class="flex-1 overflow-auto p-4 sm:p-8 flex flex-col items-center bg-slate-200/70">
+        <!-- KANVAS 1: POHON SILSILAH KELUARGA -->
+        <div id="canvas-tree-wrap" class="w-full flex flex-col items-center">
+          <div id="tree-poster" class="relative rounded-3xl shadow-2xl border border-slate-300 p-6 sm:p-10 min-w-[780px] w-max transition-colors duration-200" style="background-color: var(--bg-color);">
+            <div id="tree-poster-pattern" class="absolute inset-0 pointer-events-none pat-parchment" style="opacity: var(--pattern-opacity);"></div>
+
+            <div class="relative z-10 flex flex-col items-center">
+              <div class="text-center mb-7">
+                <div id="poster-subtitle" contenteditable="true" class="text-xs uppercase tracking-[0.2em] font-semibold mb-1" style="color: var(--sub-color);">
+                  Pohon Keluarga & Warisan Kenangan
+                </div>
+                <h2 id="poster-title" contenteditable="true" class="font-bold leading-tight" style="font-family: var(--font-family); color: var(--title-color); font-size: var(--title-size);">
+                  Silsilah Keluarga Besar Anda
+                </h2>
+              </div>
+
+              <div id="editor-diagram-wrap" class="relative w-full flex flex-col items-center">
+                <svg id="editor-svg-lines" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible;"></svg>
+                <div id="editor-generations-root" style="position:relative;z-index:10;" class="w-full flex flex-col items-center"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KANVAS 2: STUDIO FOTO PRIBADI & KELUARGA BESAR -->
+        <div id="canvas-portrait-wrap" class="hidden w-full flex flex-col items-center">
+          <div id="portrait-poster" class="lux-royal-gold transition-all duration-200 max-w-3xl w-full" style="background-color: #fdfbf7; padding: 24px;">
+            <div id="portrait-slots-grid" class="w-full"></div>
+            <div id="portrait-plaque-box" class="mt-5 text-center"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MODAL ATUR POSISI & ZOOM FOTO INDIVIDU                             -->
+  <!-- ===================================================================== -->
+  <div id="adjust-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="font-bold text-slate-900 text-sm">Atur Posisi & Zoom Foto</h3>
+        <button type="button" id="btn-close-adjust" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="flex justify-center bg-slate-100 p-4 rounded-2xl">
+        <div class="w-36 h-44 rounded-xl overflow-hidden border-2 border-amber-500 bg-white">
+          <img id="adjust-img-preview" src="" alt="Pratinjau" class="w-full h-full object-cover" />
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <div class="flex justify-between mb-1"><span>Perbesar (Zoom)</span><span id="lbl-adj-zoom" class="font-bold text-amber-700">100%</span></div>
+          <input type="range" id="rng-adj-zoom" min="100" max="240" value="100" class="w-full accent-amber-600 cursor-pointer" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Geser Horizontal</span><span id="lbl-adj-x" class="font-bold text-amber-700">50%</span></div>
+          <input type="range" id="rng-adj-x" min="0" max="100" value="50" class="w-full accent-amber-600 cursor-pointer" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Geser Vertikal</span><span id="lbl-adj-y" class="font-bold text-amber-700">25%</span></div>
+          <input type="range" id="rng-adj-y" min="0" max="100" value="25" class="w-full accent-amber-600 cursor-pointer" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="btn-save-adjust" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold cursor-pointer">Simpan Posisi Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. MODAL PEMBAYARAN PAKET 1 BULAN (QRIS, DANA, OVO, VIRTUAL ACCOUNT)  -->
+  <!-- ===================================================================== -->
+  <div id="payment-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 my-auto text-xs">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Aktivasi Paket Studio 1 Bulan (30 Hari)</h3>
+          <p class="text-[11px] text-slate-400">Bebas unduh PNG Ultra-HD & cetak PDF tanpa batas selama 30 hari</p>
+        </div>
+        <button type="button" id="btn-close-payment" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-bold uppercase text-amber-800">Akun Penerima Akses</div>
+            <div id="pay-account-label" class="font-bold text-slate-900 text-sm mt-0.5">Pengguna</div>
+          </div>
+          <div class="text-right">
+            <div class="text-[10px] text-slate-500">Biaya Aktivasi 30 Hari</div>
+            <div class="text-lg font-extrabold text-amber-700">Rp 25.000</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="font-bold text-slate-800 uppercase tracking-wider block mb-2">Pilih Metode Pembayaran:</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button type="button" data-pmethod="qris" class="pmethod-btn p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 font-black text-slate-900 cursor-pointer">QRIS</button>
+            <button type="button" data-pmethod="dana" class="pmethod-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white font-black text-sky-600 cursor-pointer">DANA</button>
+            <button type="button" data-pmethod="ovo" class="pmethod-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white font-black text-purple-700 cursor-pointer">OVO</button>
+            <button type="button" data-pmethod="va" class="pmethod-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white font-black text-amber-700 cursor-pointer">Virtual Akun</button>
+          </div>
+        </div>
+
+        <div id="payment-instruction-area" class="bg-slate-50 border border-slate-200 rounded-2xl p-4"></div>
+
+        <button type="button" id="btn-confirm-pay"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs shadow-md transition cursor-pointer">
+          Konfirmasi Pembayaran Sekarang (Aktifkan 30 Hari)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. MODAL EKSPOR & CETAK ULTRA-HD 300 DPI (ANTI PECAH)                 -->
+  <!-- ===================================================================== -->
+  <div id="export-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">Ekspor & Cetak Ultra-HD (300 DPI)</h3>
+          <p class="text-[11px] text-slate-500">Tajam & anti pecah untuk bingkai foto dinding ukuran besar</p>
+        </div>
+        <button type="button" id="btn-close-export" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="font-bold text-slate-800 uppercase tracking-wider block">Pilih Skala Resolusi Cetak:</label>
+        <label class="flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 cursor-pointer has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50">
+          <input type="radio" name="hd-scale" value="2" class="accent-emerald-600" />
+          <div>
+            <div class="font-bold text-slate-900">HD Standar (2x)</div>
+            <div class="text-[11px] text-slate-500">Cocok untuk berbagi digital atau bingkai meja A4</div>
+          </div>
+        </label>
+        <label class="flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 cursor-pointer has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50">
+          <input type="radio" name="hd-scale" value="4" checked class="accent-emerald-600" />
+          <div>
+            <div class="font-bold text-slate-900">Cetak Pigura Sedang (4x • Rekomendasi)</div>
+            <div class="text-[11px] text-slate-500">Tajam untuk pigura dinding A3 / A2 (40×60 cm)</div>
+          </div>
+        </label>
+        <label class="flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 cursor-pointer has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50">
+          <input type="radio" name="hd-scale" value="6" class="accent-emerald-600" />
+          <div>
+            <div class="font-bold text-slate-900">Ultra-HD Poster Besar Anti-Pecah (6x • 300 DPI)</div>
+            <div class="text-[11px] text-slate-500">Kualitas percetakan besar A1 / A0 (60×90 cm – 100×150 cm)</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+        <span class="text-slate-600 font-semibold">Estimasi Dimensi Piksel:</span>
+        <span id="lbl-pixel-dim" class="font-mono font-bold text-slate-900">3600 × 2800 px</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="btn-download-png"
+          class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm transition cursor-pointer">
+          Unduh PNG Resolusi Tinggi
+        </button>
+        <button type="button" id="btn-print-pdf"
+          class="py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold shadow-sm transition cursor-pointer">
+          Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-banner" class="no-print fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-semibold opacity-0 pointer-events-none transition-opacity duration-200">
+    Notifikasi
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_DATA_KEY = 'studio_silsilah_data_v5';
+      const STORAGE_USERS_KEY = 'studio_silsilah_users_v5';
+      const STORAGE_SESSION_KEY = 'studio_silsilah_session_v5';
+      const SUBSCRIPTION_MS = 30 * 24 * 60 * 60 * 1000;
+
+      // Data Default Kosong untuk Halaman Awal & Studio
+      function createEmptyLandingSlots() {
+        return {
+          kakek: { role: 'Kakek', name: 'Nama Kakek', year: 'Tahun Lahir', photo: '' },
+          nenek: { role: 'Nenek', name: 'Nama Nenek', year: 'Tahun Lahir', photo: '' },
+          ayah:  { role: 'Ayah', name: 'Nama Ayah', year: 'Tahun Lahir', photo: '' },
+          ibu:   { role: 'Ibu', name: 'Nama Ibu', year: 'Tahun Lahir', photo: '' },
+          putra: { role: 'Putra', name: 'Nama Putra', year: 'Tahun Lahir', photo: '' },
+          istri: { role: 'Menantu', name: 'Nama Istri', year: 'Tahun Lahir', photo: '' },
+          cucu1: { role: 'Cucu 1', name: 'Nama Cucu 1', year: 'Tahun Lahir', photo: '' },
+          cucu2: { role: 'Cucu 2', name: 'Nama Cucu 2', year: 'Tahun Lahir', photo: '' },
+          cucu3: { role: 'Cucu 3', name: 'Nama Cucu 3', year: 'Tahun Lahir', photo: '' }
+        };
+      }
+
+      let state = {
+        theme: 'keraton',
+        landingTitle: 'Silsilah Keluarga Besar Anda',
+        landingSlots: createEmptyLandingSlots(),
+        treeMeta: {
+          title: 'Silsilah Keluarga Besar Anda',
+          subtitle: 'Pohon Keluarga & Warisan Kenangan'
+        },
+        treeStyle: {
+          bgColor: '#fdfbf7',
+          pattern: 'pat-parchment',
+          patternOpacity: 22,
+          lineColor: '#b45309',
+          frameStyle: 'fstyle-classic',
+          frameColor: '#d97706',
+          boxW: 136,
+          boxH: 164,
+          fontFamily: "'Playfair Display', serif",
+          titleColor: '#78350f',
+          nameColor: '#1c1917',
+          subColor: '#57534e',
+          titleSize: 30,
+          nameSize: 13
+        },
+        treeLayout: {
+          orientation: 'vertical',
+          unitFlow: 'row',
+          unitAlign: 'center',
+          gapX: 28,
+          gapY: 44,
+          coupleGap: 12
+        },
+        generations: [],
+        portrait: {
+          layout: 'single-portrait',
+          frameClass: 'lux-royal-gold',
+          matPadding: 24,
+          matColor: '#fdfbf7',
+          filter: 'flt-normal',
+          showPlaque: true,
+          title: 'Keluarga Besar Wijaya',
+          names: 'H. Ahmad Wijaya • Hj. Siti Rahmawati • Budi Santoso • Ratna Kusuma',
+          year: 'Abadi Dalam Kenangan • 2026',
+          photos: ['', '', '', '']
+        }
+      };
+
+      let authTabMode = 'register';
+      let currentWorkspaceMode = 'tree';
+      let selectedPayMethod = 'qris';
+      let selectedVaBank = 'BCA';
+      let adjustTarget = null;
+
+      // Utilitas Keamanan Teks
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast-banner');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2800);
+      }
+
+      // Sinkronkan Slot Landing ke Struktur Generasi Studio
+      function rebuildGenerationsFromLanding() {
+        const s = state.landingSlots;
+        state.treeMeta.title = state.landingTitle;
+        state.generations = [
+          {
+            id: 'gen-1',
+            label: 'Generasi 1 (Kakek & Nenek)',
+            units: [{
+              id: 'u-1', type: 'couple',
+              p1: { role: s.kakek.role, name: s.kakek.name, year: s.kakek.year, photo: s.kakek.photo, zoom: 100, posX: 50, posY: 20 },
+              p2: { role: s.nenek.role, name: s.nenek.name, year: s.nenek.year, photo: s.nenek.photo, zoom: 100, posX: 50, posY: 20 }
+            }]
+          },
+          {
+            id: 'gen-2',
+            label: 'Generasi 2 (Ayah & Ibu)',
+            units: [{
+              id: 'u-2', type: 'couple',
+              p1: { role: s.ayah.role, name: s.ayah.name, year: s.ayah.year, photo: s.ayah.photo, zoom: 100, posX: 50, posY: 20 },
+              p2: { role: s.ibu.role, name: s.ibu.name, year: s.ibu.year, photo: s.ibu.photo, zoom: 100, posX: 50, posY: 20 }
+            }]
+          },
+          {
+            id: 'gen-3',
+            label: 'Generasi 3 (Putra & Menantu)',
+            units: [{
+              id: 'u-3', type: 'couple',
+              p1: { role: s.putra.role, name: s.putra.name, year: s.putra.year, photo: s.putra.photo, zoom: 100, posX: 50, posY: 20 },
+              p2: { role: s.istri.role, name: s.istri.name, year: s.istri.year, photo: s.istri.photo, zoom: 100, posX: 50, posY: 20 }
+            }]
+          },
+          {
+            id: 'gen-4',
+            label: 'Generasi 4 (Cucu-Cucu)',
+            units: [
+              { id: 'u-4a', type: 'single', p1: { role: s.cucu1.role, name: s.cucu1.name, year: s.cucu1.year, photo: s.cucu1.photo, zoom: 100, posX: 50, posY: 20 } },
+              { id: 'u-4b', type: 'single', p1: { role: s.cucu2.role, name: s.cucu2.name, year: s.cucu2.year, photo: s.cucu2.photo, zoom: 100, posX: 50, posY: 20 } },
+              { id: 'u-4c', type: 'single', p1: { role: s.cucu3.role, name: s.cucu3.name, year: s.cucu3.year, photo: s.cucu3.photo, zoom: 100, posX: 50, posY: 20 } }
+            ]
+          }
+        ];
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Penyimpanan penuh:', err);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_DATA_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign({}, state, parsed);
+          }
+        } catch (err) {
+          console.warn('Gagal membaca state:', err);
+        }
+        if (!state.generations || state.generations.length === 0) {
+          rebuildGenerationsFromLanding();
+        }
+      }
+
+      // Kompres & Baca File Gambar dari Galeri
+      function processImageFile(file, callback) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            callback(c.toDataURL('image/jpeg', 0.9));
+          };
+          img.onerror = function () {
+            callback(ev.target.result);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Generator Potret Studio Otomatis (Untuk Tombol "Isi Foto Contoh Otomatis")
+      function createSamplePortrait(key) {
+        const cfgMap = {
+          kakek: { bg1: '#292524', bg2: '#78350f', skin: '#d69e72', suit: '#1c1917', hair: '#e2e8f0', female: false, child: false, glasses: true },
+          nenek: { bg1: '#3f2e21', bg2: '#92400e', skin: '#e3b18a', suit: '#78350f', hijab: '#fef3c7', female: true, child: false, glasses: false },
+          ayah:  { bg1: '#1e293b', bg2: '#334155', skin: '#d49a6a', suit: '#0f172a', hair: '#1e293b', female: false, child: false, glasses: false },
+          ibu:   { bg1: '#312e81', bg2: '#581c87', skin: '#e6b894', suit: '#6b21a8', hijab: '#f3e8ff', female: true, child: false, glasses: false },
+          putra: { bg1: '#064e3b', bg2: '#065f46', skin: '#dba376', suit: '#1e293b', hair: '#0f172a', female: false, child: false, glasses: false },
+          istri: { bg1: '#4c0519', bg2: '#881337', skin: '#ecc3a3', suit: '#9f1239', hijab: '#ffe4e6', female: true, child: false, glasses: false },
+          cucu1: { bg1: '#0c4a6e', bg2: '#0284c7', skin: '#e5b38c', suit: '#0369a1', hair: '#1e293b', female: false, child: true, glasses: false },
+          cucu2: { bg1: '#701a75', bg2: '#c026d3', skin: '#efd0b6', suit: '#db2777', hair: '#292524', female: true, child: true, glasses: false },
+          cucu3: { bg1: '#14532d', bg2: '#16a34a', skin: '#e8b994', suit: '#15803d', hair: '#1e293b', female: false, child: true, glasses: false }
+        };
+        const p = cfgMap[key] || cfgMap.ayah;
+        const c = document.createElement('canvas');
+        c.width = 320;
+        c.height = 400;
+        const ctx = c.getContext('2d');
+
+        const grad = ctx.createRadialGradient(160, 150, 20, 160, 200, 260);
+        grad.addColorStop(0, p.bg2);
+        grad.addColorStop(1, p.bg1);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 320, 400);
+
+        const headY = p.child ? 175 : 158;
+        const rx = p.child ? 48 : 52;
+        const ry = p.child ? 58 : 66;
+
+        // Bahu
+        ctx.fillStyle = p.suit;
+        ctx.beginPath();
+        ctx.moveTo(40, 400);
+        ctx.quadraticCurveTo(50, 280, 120, 268);
+        ctx.lineTo(200, 268);
+        ctx.quadraticCurveTo(270, 280, 280, 400);
+        ctx.closePath();
+        ctx.fill();
+
+        // Hijab / Rambut Belakang
+        if (p.female && p.hijab) {
+          ctx.fillStyle = p.hijab;
+          ctx.beginPath();
+          ctx.ellipse(160, headY + 18, rx + 22, ry + 30, 0, Math.PI, Math.PI * 2);
+          ctx.lineTo(240, 340);
+          ctx.quadraticCurveTo(160, 375, 80, 340);
+          ctx.closePath();
+          ctx.fill();
+        } else if (p.female) {
+          ctx.fillStyle = p.hair;
+          ctx.beginPath();
+          ctx.ellipse(160, headY + 10, rx + 16, ry + 22, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Leher & Wajah
+        ctx.fillStyle = p.skin;
+        ctx.fillRect(140, headY + ry - 15, 40, 45);
+        ctx.beginPath();
+        ctx.ellipse(160, headY, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rambut Pria
+        if (!p.female) {
+          ctx.fillStyle = p.hair;
+          ctx.beginPath();
+          ctx.ellipse(160, headY - ry + 16, rx + 3, 28, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Mata & Senyum
+        ctx.fillStyle = '#1c1917';
+        ctx.beginPath();
+        ctx.arc(140, headY - 4, 4.5, 0, Math.PI * 2);
+        ctx.arc(180, headY - 4, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.glasses) {
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(126, headY - 13, 28, 18);
+          ctx.strokeRect(166, headY - 13, 28, 18);
+        }
+
+        ctx.strokeStyle = p.female ? '#be123c' : '#7c2d12';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(160, headY + 24, 14, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        return c.toDataURL('image/jpeg', 0.9);
+      }
+
+      // ===================================================================
+      // RENDER HALAMAN AWAL (KOTAK FOTO KOSONG INTERAKTIF + INPUT LANGSUNG)
+      // ===================================================================
+      function applyLandingThemeVisuals() {
+        const card = document.getElementById('landing-tree-card');
+        const pat = document.getElementById('landing-tree-pattern');
+        const title = document.getElementById('landing-tree-title');
+        const sub = document.getElementById('landing-tree-sub');
+        if (!card) return;
+
+        document.querySelectorAll('.landing-theme-btn').forEach(btn => {
+          const active = btn.getAttribute('data-theme') === state.theme;
+          btn.className = active
+            ? 'landing-theme-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 text-stone-950 shadow-xs transition cursor-pointer'
+            : 'landing-theme-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-stone-200 hover:bg-white/10 transition cursor-pointer';
+        });
+
+        if (state.theme === 'modern') {
+          card.style.backgroundColor = '#0f172a';
+          pat.className = 'absolute inset-0 opacity-20 pointer-events-none pat-grid';
+          title.style.color = '#fbbf24';
+          sub.style.color = '#34d399';
+        } else if (state.theme === 'vintage') {
+          card.style.backgroundColor = '#f5ebd6';
+          pat.className = 'absolute inset-0 opacity-25 pointer-events-none pat-wood';
+          title.style.color = '#451a03';
+          sub.style.color = '#92400e';
+        } else {
+          card.style.backgroundColor = '#fdf8ee';
+          pat.className = 'absolute inset-0 opacity-20 pointer-events-none pat-parchment';
+          title.style.color = '#78350f';
+          sub.style.color = '#92400e';
+        }
+      }
+
+      function renderLandingSlots() {
+        applyLandingThemeVisuals();
+        const titleEl = document.getElementById('landing-tree-title');
+        if (titleEl && document.activeElement !== titleEl) {
+          titleEl.textContent = state.landingTitle;
+        }
+
+        const isModern = state.theme === 'modern';
+        const isVintage = state.theme === 'vintage';
+
+        Object.keys(state.landingSlots).forEach(key => {
+          const host = document.getElementById('slot-' + key);
+          if (!host) return;
+          const item = state.landingSlots[key];
+          const isCucu = key.startsWith('cucu');
+
+          const boxSize = isCucu ? 'w-16 h-20 sm:w-20 sm:h-24' : 'w-20 h-24 sm:w-24 sm:h-28';
+          const radiusCls = isModern ? 'rounded-full' : (isVintage ? 'rounded-md' : 'rounded-xl');
+          const cardBg = isModern ? 'bg-slate-800/90 border-emerald-500/50' : 'bg-white/95 border-amber-300';
+          const roleClr = isModern ? 'text-emerald-400' : 'text-amber-800';
+          const nameClr = isModern ? 'text-white' : 'text-stone-900';
+          const yearClr = isModern ? 'text-slate-300' : 'text-stone-500';
+          const emptyBoxBg = isModern ? 'bg-slate-700/80 border-emerald-400 text-emerald-200' : 'bg-amber-50 border-amber-500 text-amber-800';
+
+          host.innerHTML = `
+            <div class="rounded-2xl p-2 shadow-md border ${cardBg} flex flex-col items-center relative">
+              <span class="text-[9px] font-bold uppercase tracking-wider ${roleClr} mb-1">${esc(item.role)}</span>
+
+              <div class="relative ${boxSize} ${radiusCls} border-2 ${item.photo ? 'border-solid border-amber-600' : 'border-dashed ' + emptyBoxBg} overflow-hidden flex items-center justify-center">
+                <!-- INPUT FILE LANGSUNG DI ATAS KOTAK AGAR 100% BISA DIKETUK DI ANDROID CHROME -->
+                <input type="file" accept="image/*" data-lslot="${key}"
+                  style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:20;" />
+
+                ${item.photo ? `
+                  <img src="${item.photo}" alt="${esc(item.name)}" class="w-full h-full object-cover object-top pointer-events-none" />
+                  <span class="absolute bottom-0 inset-x-0 bg-black/65 text-white text-[8px] font-bold text-center py-0.5 pointer-events-none">Ganti Foto</span>
+                ` : `
+                  <div class="flex flex-col items-center justify-center text-center px-1 pointer-events-none">
+                    <span class="text-base font-bold leading-none mb-0.5">+</span>
+                    <span class="text-[8px] font-bold leading-tight">Unggah Foto</span>
+                  </div>
+                `}
+              </div>
+
+              ${item.photo ? `
+                <button type="button" data-del-lslot="${key}" title="Hapus foto"
+                  style="z-index:30;"
+                  class="absolute top-6 right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow cursor-pointer">✕</button>
+              ` : ''}
+
+              <div contenteditable="true" data-edit-lslot="${key}" data-field="name"
+                style="position:relative;z-index:25;"
+                class="font-bold text-[10px] sm:text-[11px] ${nameClr} mt-1.5 text-center w-full truncate px-0.5">${esc(item.name)}</div>
+
+              <div contenteditable="true" data-edit-lslot="${key}" data-field="year"
+                style="position:relative;z-index:25;"
+                class="text-[8px] sm:text-[9px] ${yearClr} text-center w-full truncate px-0.5">${esc(item.year)}</div>
+            </div>
+          `;
+        });
+
+        // Pasang Event Listener File Input & Hapus Foto & Edit Teks
+        document.querySelectorAll('input[data-lslot]').forEach(inp => {
+          inp.addEventListener('change', function (e) {
+            const k = this.getAttribute('data-lslot');
+            const f = e.target.files && e.target.files[0];
+            if (!f || !k) return;
+            processImageFile(f, function (dataUrl) {
+              state.landingSlots[k].photo = dataUrl;
+              rebuildGenerationsFromLanding();
+              saveState();
+              renderLandingSlots();
+              showToast('Foto ' + state.landingSlots[k].role + ' berhasil diunggah!');
+            });
+          });
+        });
+
+        document.querySelectorAll('button[data-del-lslot]').forEach(btn => {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const k = this.getAttribute('data-del-lslot');
+            state.landingSlots[k].photo = '';
+            rebuildGenerationsFromLanding();
+            saveState();
+            renderLandingSlots();
+            showToast('Foto dihapus');
+          });
+        });
+
+        document.querySelectorAll('[data-edit-lslot]').forEach(el => {
+          el.addEventListener('input', function () {
+            const k = this.getAttribute('data-edit-lslot');
+            const fld = this.getAttribute('data-field');
+            state.landingSlots[k][fld] = this.textContent.trim();
+            rebuildGenerationsFromLanding();
+            saveState();
+          });
+        });
+
+        requestAnimationFrame(drawLandingSvgLines);
+      }
+
+      function drawLandingSvgLines() {
+        const svg = document.getElementById('landing-svg-lines');
+        const box = document.getElementById('landing-diagram-box');
+        if (!svg || !box) return;
+        const br = box.getBoundingClientRect();
+        if (br.width === 0) return;
+
+        const strokeCol = state.theme === 'modern' ? '#10b981' : (state.theme === 'vintage' ? '#78350f' : '#b45309');
+        const rectOf = (id) => {
+          const el = document.getElementById(id);
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { cx: r.left - br.left + r.width / 2, top: r.top - br.top, bottom: r.bottom - br.top };
+        };
+
+        const k = rectOf('slot-kakek'), n = rectOf('slot-nenek');
+        const a = rectOf('slot-ayah'), i = rectOf('slot-ibu');
+        const p = rectOf('slot-putra'), s = rectOf('slot-istri');
+        const c1 = rectOf('slot-cucu1'), c2 = rectOf('slot-cucu2'), c3 = rectOf('slot-cucu3');
+        if (!k || !n || !a || !i || !p || !s || !c1 || !c2 || !c3) return;
+
+        let d = '';
+        const m1x = (k.cx + n.cx) / 2, m1y = (k.bottom + a.top) / 2;
+        d += `M ${m1x} ${k.bottom - 8} L ${m1x} ${m1y} M ${a.cx} ${m1y} L ${i.cx} ${m1y} M ${a.cx} ${m1y} L ${a.cx} ${a.top} M ${i.cx} ${m1y} L ${i.cx} ${i.top} `;
+
+        const m2x = (a.cx + i.cx) / 2, m2y = (a.bottom + p.top) / 2;
+        d += `M ${m2x} ${a.bottom - 8} L ${m2x} ${m2y} M ${p.cx} ${m2y} L ${s.cx} ${m2y} M ${p.cx} ${m2y} L ${p.cx} ${p.top} M ${s.cx} ${m2y} L ${s.cx} ${s.top} `;
+
+        const m3x = (p.cx + s.cx) / 2, m3y = (p.bottom + c1.top) / 2;
+        d += `M ${m3x} ${p.bottom - 8} L ${m3x} ${m3y} M ${c1.cx} ${m3y} L ${c3.cx} ${m3y} M ${c1.cx} ${m3y} L ${c1.cx} ${c1.top} M ${c2.cx} ${m3y} L ${c2.cx} ${c2.top} M ${c3.cx} ${m3y} L ${c3.cx} ${c3.top}`;
+
+        svg.innerHTML = `<path d="${d}" stroke="${strokeCol}" stroke-width="2" fill="none" />`;
+      }
+
+      // ===================================================================
+      // SISTEM AUTENTIKASI AKUN & MASA AKTIF 30 HARI
+      // ===================================================================
+      function getUsersDb() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveUsersDb(list) {
+        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(list));
+      }
+
+      function getActiveUser() {
+        try {
+          const email = localStorage.getItem(STORAGE_SESSION_KEY);
+          if (!email) return null;
+          return getUsersDb().find(u => u.email === email) || null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function isUserSubscriptionActive(user) {
+        return !!(user && user.expiresAt && Number(user.expiresAt) > Date.now());
+      }
+
+      function enterWorkspace(user) {
+        localStorage.setItem(STORAGE_SESSION_KEY, user.email);
+        document.getElementById('auth-screen').classList.add('hidden');
+        document.getElementById('app-workspace').classList.remove('hidden');
+        updateAccountHeaderBadge();
+        applyEditorCssVars();
+        renderEditorGenerations();
+        renderPortraitStudio();
+      }
+
+      function updateAccountHeaderBadge() {
+        const badge = document.getElementById('account-status-badge');
+        const user = getActiveUser();
+        if (!badge || !user) return;
+        if (isUserSubscriptionActive(user)) {
+          const daysLeft = Math.max(1, Math.ceil((user.expiresAt - Date.now()) / (24 * 60 * 60 * 1000)));
+          badge.className = 'px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-[11px] font-bold text-emerald-800';
+          badge.textContent = `${user.username} • Aktif (${daysLeft} Hari Tersisa)`;
+        } else {
+          badge.className = 'px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-[11px] font-bold text-amber-900';
+          badge.textContent = `${user.username} • Belum Aktif`;
+        }
+      }
+
+      // ===================================================================
+      // RENDER STUDIO MODE 1: POHON SILSILAH KELUARGA
+      // ===================================================================
+      function applyEditorCssVars() {
+        const r = document.documentElement.style;
+        const st = state.treeStyle;
+        const ly = state.treeLayout;
+        r.setProperty('--bg-color', st.bgColor);
+        r.setProperty('--title-color', st.titleColor);
+        r.setProperty('--name-color', st.nameColor);
+        r.setProperty('--sub-color', st.subColor);
+        r.setProperty('--line-color', st.lineColor);
+        r.setProperty('--frame-color', st.frameColor);
+        r.setProperty('--box-w', st.boxW + 'px');
+        r.setProperty('--box-h', st.boxH + 'px');
+        r.setProperty('--font-family', st.fontFamily);
+        r.setProperty('--title-size', st.titleSize + 'px');
+        r.setProperty('--name-size', st.nameSize + 'px');
+        r.setProperty('--pattern-opacity', (st.patternOpacity / 100).toString());
+        r.setProperty('--gap-x', ly.gapX + 'px');
+        r.setProperty('--gap-y', ly.gapY + 'px');
+        r.setProperty('--couple-gap', ly.coupleGap + 'px');
+
+        const patEl = document.getElementById('tree-poster-pattern');
+        if (patEl) patEl.className = 'absolute inset-0 pointer-events-none ' + st.pattern;
+
+        const titleEl = document.getElementById('poster-title');
+        if (titleEl && document.activeElement !== titleEl) titleEl.textContent = state.treeMeta.title;
+        const subEl = document.getElementById('poster-subtitle');
+        if (subEl && document.activeElement !== subEl) subEl.textContent = state.treeMeta.subtitle;
+      }
+
+      function renderPersonBoxHtml(genIdx, unitIdx, pKey, person) {
+        const zoom = person.zoom || 100;
+        const px = person.posX !== undefined ? person.posX : 50;
+        const py = person.posY !== undefined ? person.posY : 20;
+
+        return `
+          <div class="bg-white/95 rounded-2xl p-2.5 shadow-md border border-slate-200/90 flex flex-col items-center">
+            <div contenteditable="true" data-pfield="role" data-g="${genIdx}" data-u="${unitIdx}" data-pk="${pKey}"
+              class="text-[10px] font-bold uppercase tracking-wider mb-1.5 text-center px-1" style="color: var(--sub-color);">
+              ${esc(person.role)}
+            </div>
+
+            <div class="relative ${state.treeStyle.frameStyle} overflow-hidden bg-slate-100 flex items-center justify-center"
+              style="width: var(--box-w); height: var(--box-h);">
+              <input type="file" accept="image/*" data-pupload="1" data-g="${genIdx}" data-u="${unitIdx}" data-pk="${pKey}"
+                style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:20;" />
+              ${person.photo ? `
+                <img src="${person.photo}" alt="${esc(person.name)}"
+                  class="w-full h-full object-cover pointer-events-none"
+                  style="object-position: ${px}% ${py}%; transform: scale(${zoom / 100});" />
+              ` : `
+                <div class="flex flex-col items-center justify-center text-slate-400 text-center px-2 pointer-events-none">
+                  <span class="text-xl font-bold">+</span>
+                  <span class="text-[10px] font-semibold">Unggah Foto</span>
+                </div>
+              `}
+            </div>
+
+            ${person.photo ? `
+              <button type="button" data-padjust="1" data-g="${genIdx}" data-u="${unitIdx}" data-pk="${pKey}"
+                class="no-print mt-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-bold cursor-pointer">
+                Atur Posisi / Zoom
+              </button>
+            ` : ''}
+
+            <div contenteditable="true" data-pfield="name" data-g="${genIdx}" data-u="${unitIdx}" data-pk="${pKey}"
+              class="font-bold mt-1.5 text-center leading-snug px-1" style="color: var(--name-color); font-size: var(--name-size);">
+              ${esc(person.name)}
+            </div>
+            <div contenteditable="true" data-pfield="year" data-g="${genIdx}" data-u="${unitIdx}" data-pk="${pKey}"
+              class="text-[11px] text-center px-1" style="color: var(--sub-color);">
+              ${esc(person.year)}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderEditorGenerations() {
+        const root = document.getElementById('editor-generations-root');
+        if (!root) return;
+        const isHorizTree = state.treeLayout.orientation === 'horizontal';
+        root.style.flexDirection = isHorizTree ? 'row' : 'column';
+        root.style.gap = state.treeLayout.gapY + 'px';
+        root.style.alignItems = 'center';
+
+        root.innerHTML = state.generations.map((gen, gIdx) => {
+          const isColFlow = state.treeLayout.unitFlow === 'column';
+          const unitsHtml = gen.units.map((u, uIdx) => {
+            if (u.type === 'couple') {
+              return `
+                <div id="ed-unit-${gIdx}-${uIdx}" class="flex items-center relative group" style="gap: var(--couple-gap);">
+                  ${renderPersonBoxHtml(gIdx, uIdx, 'p1', u.p1)}
+                  <div class="w-6 h-6 rounded-full bg-white border-2 flex items-center justify-center text-xs font-bold shrink-0" style="border-color: var(--line-color); color: var(--line-color);">♥</div>
+                  ${renderPersonBoxHtml(gIdx, uIdx, 'p2', u.p2)}
+                  <button type="button" data-delunit="1" data-g="${gIdx}" data-u="${uIdx}" title="Hapus pasangan ini"
+                    class="no-print -top-2 -right-2 absolute w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold hidden group-hover:flex items-center justify-center cursor-pointer">✕</button>
+                </div>
+              `;
+            }
+            return `
+              <div id="ed-unit-${gIdx}-${uIdx}" class="flex items-center relative group">
+                ${renderPersonBoxHtml(gIdx, uIdx, 'p1', u.p1)}
+                <button type="button" data-delunit="1" data-g="${gIdx}" data-u="${uIdx}" title="Hapus kotak ini"
+                  class="no-print -top-2 -right-2 absolute w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold hidden group-hover:flex items-center justify-center cursor-pointer">✕</button>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="flex flex-col items-center">
+              <div class="flex flex-wrap w-full"
+                style="flex-direction: ${isColFlow ? 'column' : 'row'}; justify-content: ${state.treeLayout.unitAlign}; align-items: center; gap: var(--gap-x);">
+                ${unitsHtml}
+              </div>
+              <div class="no-print mt-2 flex items-center gap-1.5 opacity-80 hover:opacity-100">
+                <button type="button" data-addunit="single" data-g="${gIdx}" class="px-2.5 py-0.5 rounded-full bg-white border border-slate-300 text-[10px] font-bold text-slate-700 hover:bg-amber-50 cursor-pointer">+ Tunggal</button>
+                <button type="button" data-addunit="couple" data-g="${gIdx}" class="px-2.5 py-0.5 rounded-full bg-white border border-slate-300 text-[10px] font-bold text-slate-700 hover:bg-amber-50 cursor-pointer">+ Pasangan</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Bind Upload Foto Editor
+        root.querySelectorAll('input[data-pupload]').forEach(inp => {
+          inp.addEventListener('change', function (e) {
+            const g = Number(this.getAttribute('data-g'));
+            const u = Number(this.getAttribute('data-u'));
+            const pk = this.getAttribute('data-pk');
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            processImageFile(f, function (url) {
+              state.generations[g].units[u][pk].photo = url;
+              saveState();
+              renderEditorGenerations();
+              showToast('Foto berhasil dipasang');
+            });
+          });
+        });
+
+        // Bind Edit Teks Anggota
+        root.querySelectorAll('[data-pfield]').forEach(el => {
+          el.addEventListener('input', function () {
+            const g = Number(this.getAttribute('data-g'));
+            const u = Number(this.getAttribute('data-u'));
+            const pk = this.getAttribute('data-pk');
+            const fld = this.getAttribute('data-pfield');
+            state.generations[g].units[u][pk][fld] = this.textContent.trim();
+            saveState();
+          });
+        });
+
+        // Bind Atur Posisi / Zoom
+        root.querySelectorAll('button[data-padjust]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const g = Number(this.getAttribute('data-g'));
+            const u = Number(this.getAttribute('data-u'));
+            const pk = this.getAttribute('data-pk');
+            adjustTarget = { mode: 'tree', g, u, pk };
+            const person = state.generations[g].units[u][pk];
+            document.getElementById('adjust-img-preview').src = person.photo;
+            document.getElementById('rng-adj-zoom').value = person.zoom || 100;
+            document.getElementById('rng-adj-x').value = person.posX !== undefined ? person.posX : 50;
+            document.getElementById('rng-adj-y').value = person.posY !== undefined ? person.posY : 20;
+            updateAdjustLabels();
+            const m = document.getElementById('adjust-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+          });
+        });
+
+        // Bind Tambah / Hapus Unit
+        root.querySelectorAll('button[data-addunit]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const g = Number(this.getAttribute('data-g'));
+            const type = this.getAttribute('data-addunit');
+            if (type === 'couple') {
+              state.generations[g].units.push({
+                id: 'u-' + Date.now(), type: 'couple',
+                p1: { role: 'Anggota', name: 'Nama Lengkap', year: 'Tahun', photo: '', zoom: 100, posX: 50, posY: 20 },
+                p2: { role: 'Pasangan', name: 'Nama Pasangan', year: 'Tahun', photo: '', zoom: 100, posX: 50, posY: 20 }
+              });
+            } else {
+              state.generations[g].units.push({
+                id: 'u-' + Date.now(), type: 'single',
+                p1: { role: 'Anggota', name: 'Nama Lengkap', year: 'Tahun', photo: '', zoom: 100, posX: 50, posY: 20 }
+              });
+            }
+            saveState();
+            renderEditorGenerations();
+          });
+        });
+
+        root.querySelectorAll('button[data-delunit]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const g = Number(this.getAttribute('data-g'));
+            const u = Number(this.getAttribute('data-u'));
+            if (state.generations[g].units.length > 1) {
+              state.generations[g].units.splice(u, 1);
+              saveState();
+              renderEditorGenerations();
+            } else {
+              showToast('Minimal harus ada 1 anggota dalam generasi');
+            }
+          });
+        });
+
+        renderGenerationManagerList();
+        requestAnimationFrame(drawEditorSvgLines);
+      }
+
+      function drawEditorSvgLines() {
+        const svg = document.getElementById('editor-svg-lines');
+        const wrap = document.getElementById('editor-diagram-wrap');
+        if (!svg || !wrap) return;
+        const wr = wrap.getBoundingClientRect();
+        if (wr.width === 0) return;
+
+        const isHoriz = state.treeLayout.orientation === 'horizontal';
+        const stroke = state.treeStyle.lineColor;
+        let d = '';
+
+        for (let g = 0; g < state.generations.length - 1; g++) {
+          const curUnits = state.generations[g].units;
+          const nxtUnits = state.generations[g + 1].units;
+          if (!curUnits.length || !nxtUnits.length) continue;
+
+          const curBoxes = curUnits.map((_, idx) => {
+            const el = document.getElementById(`ed-unit-${g}-${idx}`);
+            return el ? el.getBoundingClientRect() : null;
+          }).filter(Boolean);
+
+          const nxtBoxes = nxtUnits.map((_, idx) => {
+            const el = document.getElementById(`ed-unit-${g + 1}-${idx}`);
+            return el ? el.getBoundingClientRect() : null;
+          }).filter(Boolean);
+
+          if (!curBoxes.length || !nxtBoxes.length) continue;
+
+          if (!isHoriz) {
+            const parentX = curBoxes.reduce((acc, b) => acc + (b.left - wr.left + b.width / 2), 0) / curBoxes.length;
+            const parentBottom = Math.max(...curBoxes.map(b => b.bottom - wr.top));
+            const childTop = Math.min(...nxtBoxes.map(b => b.top - wr.top));
+            const midY = (parentBottom + childTop) / 2;
+
+            d += `M ${parentX} ${parentBottom} L ${parentX} ${midY} `;
+            const childXs = nxtBoxes.map(b => b.left - wr.left + b.width / 2);
+            const minX = Math.min(...childXs, parentX);
+            const maxX = Math.max(...childXs, parentX);
+            d += `M ${minX} ${midY} L ${maxX} ${midY} `;
+            nxtBoxes.forEach(b => {
+              const cx = b.left - wr.left + b.width / 2;
+              const top = b.top - wr.top;
+              d += `M ${cx} ${midY} L ${cx} ${top} `;
+            });
+          } else {
+            const parentY = curBoxes.reduce((acc, b) => acc + (b.top - wr.top + b.height / 2), 0) / curBoxes.length;
+            const parentRight = Math.max(...curBoxes.map(b => b.right - wr.left));
+            const childLeft = Math.min(...nxtBoxes.map(b => b.left - wr.left));
+            const midX = (parentRight + childLeft) / 2;
+
+            d += `M ${parentRight} ${parentY} L ${midX} ${parentY} `;
+            const childYs = nxtBoxes.map(b => b.top - wr.top + b.height / 2);
+            const minY = Math.min(...childYs, parentY);
+            const maxY = Math.max(...childYs, parentY);
+            d += `M ${midX} ${minY} L ${midX} ${maxY} `;
+            nxtBoxes.forEach(b => {
+              const cy = b.top - wr.top + b.height / 2;
+              const left = b.left - wr.left;
+              d += `M ${midX} ${cy} L ${left} ${cy} `;
+            });
+          }
+        }
+
+        svg.innerHTML = `<path d="${d}" stroke="${stroke}" stroke-width="2.5" fill="none" />`;
+      }
+
+      function renderGenerationManagerList() {
+        const list = document.getElementById('gen-manager-list');
+        if (!list) return;
+        list.innerHTML = state.generations.map((g, idx) => `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-800 truncate">${idx + 1}. ${esc(g.label)}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-gmove="up" data-g="${idx}" class="px-2 py-1 rounded bg-white border border-slate-300 font-bold cursor-pointer">↑</button>
+              <button type="button" data-gmove="down" data-g="${idx}" class="px-2 py-1 rounded bg-white border border-slate-300 font-bold cursor-pointer">↓</button>
+              <button type="button" data-gdel="${idx}" class="px-2 py-1 rounded bg-rose-100 text-rose-700 font-bold cursor-pointer">✕</button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('button[data-gmove]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const i = Number(this.getAttribute('data-g'));
+            const dir = this.getAttribute('data-gmove');
+            const target = dir === 'up' ? i - 1 : i + 1;
+            if (target < 0 || target >= state.generations.length) return;
+            const tmp = state.generations[i];
+            state.generations[i] = state.generations[target];
+            state.generations[target] = tmp;
+            saveState();
+            renderEditorGenerations();
+          });
+        });
+
+        list.querySelectorAll('button[data-gdel]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const i = Number(this.getAttribute('data-gdel'));
+            if (state.generations.length <= 1) {
+              showToast('Minimal harus tersisa 1 generasi');
+              return;
+            }
+            state.generations.splice(i, 1);
+            saveState();
+            renderEditorGenerations();
+          });
+        });
+      }
+
+      // ===================================================================
+      // RENDER STUDIO MODE 2: FOTO PRIBADI & KELUARGA BESAR
+      // ===================================================================
+      function renderPortraitStudio() {
+        const poster = document.getElementById('portrait-poster');
+        const grid = document.getElementById('portrait-slots-grid');
+        const plaque = document.getElementById('portrait-plaque-box');
+        if (!poster || !grid || !plaque) return;
+
+        const pt = state.portrait;
+        poster.className = `${pt.frameClass} transition-all duration-200 max-w-3xl w-full`;
+        poster.style.backgroundColor = pt.matColor;
+        poster.style.padding = pt.matPadding + 'px';
+
+        let slotCount = 1;
+        let gridClass = 'grid grid-cols-1 gap-3';
+        let aspectClass = 'aspect-[3/4] max-w-md mx-auto';
+
+        if (pt.layout === 'family-landscape') {
+          slotCount = 1;
+          aspectClass = 'aspect-[4/3] w-full';
+        } else if (pt.layout === 'collage-3') {
+          slotCount = 3;
+          gridClass = 'grid grid-cols-2 gap-3';
+          aspectClass = 'aspect-[4/3]';
+        } else if (pt.layout === 'collage-4') {
+          slotCount = 4;
+          gridClass = 'grid grid-cols-2 gap-3';
+          aspectClass = 'aspect-square';
+        }
+
+        let slotsHtml = '';
+        for (let i = 0; i < slotCount; i++) {
+          const spanCls = (pt.layout === 'collage-3' && i === 0) ? 'col-span-2 aspect-[16/9]' : aspectClass;
+          const src = pt.photos[i] || '';
+          slotsHtml += `
+            <div class="relative ${spanCls} rounded-xl overflow-hidden bg-slate-200/80 border-2 ${src ? 'border-amber-600/40' : 'border-dashed border-slate-400'} flex items-center justify-center">
+              <input type="file" accept="image/*" data-pslot="${i}"
+                style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:20;" />
+              ${src ? `
+                <img src="${src}" alt="Foto ${i + 1}" class="w-full h-full object-cover ${pt.filter} pointer-events-none" />
+                <span class="no-print absolute bottom-2 right-2 bg-black/65 text-white text-[10px] font-bold px-2.5 py-1 rounded-full pointer-events-none">Ketuk untuk Ganti Foto</span>
+              ` : `
+                <div class="text-center p-4 text-slate-600 pointer-events-none">
+                  <div class="text-2xl font-bold mb-1">+</div>
+                  <div class="text-xs font-bold">Ketuk untuk Unggah Foto ${slotCount > 1 ? '#' + (i + 1) : 'Utama'}</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">Mendukung foto resolusi besar anti pecah</div>
+                </div>
+              `}
+            </div>
+          `;
+        }
+
+        grid.className = gridClass;
+        grid.innerHTML = slotsHtml;
+
+        grid.querySelectorAll('input[data-pslot]').forEach(inp => {
+          inp.addEventListener('change', function (e) {
+            const idx = Number(this.getAttribute('data-pslot'));
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            processImageFile(f, function (url) {
+              state.portrait.photos[idx] = url;
+              saveState();
+              renderPortraitStudio();
+              showToast('Foto bingkai berhasil diperbarui!');
+            });
+          });
+        });
+
+        if (pt.showPlaque) {
+          plaque.classList.remove('hidden');
+          plaque.innerHTML = `
+            <div class="inline-block max-w-xl w-full px-6 py-4 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border-2 border-amber-500/70 shadow-md">
+              <h3 class="text-lg sm:text-2xl font-bold text-amber-950" style="font-family: 'Playfair Display', serif;">${esc(pt.title)}</h3>
+              <p class="text-xs sm:text-sm font-semibold text-stone-800 mt-1">${esc(pt.names)}</p>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-amber-800 font-bold block mt-1.5">${esc(pt.year)}</span>
+            </div>
+          `;
+        } else {
+          plaque.classList.add('hidden');
+        }
+      }
+
+      // ===================================================================
+      // RENDER QRIS & INSTRUKSI PEMBAYARAN PAKET 1 BULAN
+      // ===================================================================
+      function renderPaymentInstruction() {
+        const box = document.getElementById('payment-instruction-area');
+        if (!box) return;
+        document.querySelectorAll('.pmethod-btn').forEach(btn => {
+          const active = btn.getAttribute('data-pmethod') === selectedPayMethod;
+          btn.classList.toggle('border-emerald-600', active);
+          btn.classList.toggle('bg-emerald-50', active);
+          btn.classList.toggle('border-slate-200', !active);
+        });
+
+        if (selectedPayMethod === 'qris') {
+          box.innerHTML = `
+            <div class="flex flex-col items-center text-center space-y-2.5">
+              <span class="font-bold text-slate-800">Scan Kode QRIS (GoPay, DANA, OVO, ShopeePay, Mobile Banking)</span>
+              <div class="p-3 bg-white rounded-2xl border-2 border-slate-300 shadow-xs">
+                <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="140" height="140" fill="#ffffff"/>
+                  <rect x="10" y="10" width="36" height="36" fill="none" stroke="#0f172a" stroke-width="6"/>
+                  <rect x="20" y="20" width="16" height="16" fill="#0f172a"/>
+                  <rect x="94" y="10" width="36" height="36" fill="none" stroke="#0f172a" stroke-width="6"/>
+                  <rect x="104" y="20" width="16" height="16" fill="#0f172a"/>
+                  <rect x="10" y="94" width="36" height="36" fill="none" stroke="#0f172a" stroke-width="6"/>
+                  <rect x="20" y="104" width="16" height="16" fill="#0f172a"/>
+                  <path d="M58 14h12v12H58zm16 16h12v12H74zM54 54h32v32H54zm-40 8h16v12H14zm84 0h28v12H98zM58 98h14v28H58zm24 12h24v16H82z" fill="#0f172a"/>
+                </svg>
+              </div>
+              <span class="text-[11px] text-slate-600">NMID: ID1026889944120 • Studio Warisan Keluarga</span>
+            </div>
+          `;
+        } else if (selectedPayMethod === 'dana') {
+          box.innerHTML = `
+            <div class="space-y-2">
+              <div class="font-bold text-sky-700">Transfer E-Wallet DANA</div>
+              <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-300">
+                <div>
+                  <div class="text-[10px] text-slate-500">Nomor DANA Tujuan</div>
+                  <div class="font-mono font-bold text-sm text-slate-900">0812-8899-4421</div>
+                </div>
+                <button type="button" data-copy="081288994421" class="copy-num-btn px-3 py-1.5 rounded-lg bg-sky-600 text-white font-bold cursor-pointer">Salin Nomor</button>
+              </div>
+            </div>
+          `;
+        } else if (selectedPayMethod === 'ovo') {
+          box.innerHTML = `
+            <div class="space-y-2">
+              <div class="font-bold text-purple-700">Transfer E-Wallet OVO</div>
+              <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-300">
+                <div>
+                  <div class="text-[10px] text-slate-500">Nomor OVO Tujuan</div>
+                  <div class="font-mono font-bold text-sm text-slate-900">0812-8899-4421</div>
+                </div>
+                <button type="button" data-copy="081288994421" class="copy-num-btn px-3 py-1.5 rounded-lg bg-purple-700 text-white font-bold cursor-pointer">Salin Nomor</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const vaCodes = {
+            BCA: '8801081288994421',
+            BRI: '1288081288994421',
+            Mandiri: '89508081288994421',
+            BNI: '8241081288994421'
+          };
+          const code = vaCodes[selectedVaBank] || vaCodes.BCA;
+          box.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-1.5">
+                ${['BCA', 'BRI', 'Mandiri', 'BNI'].map(b => `
+                  <button type="button" data-vabank="${b}"
+                    class="vabank-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border ${selectedVaBank === b ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-300'} cursor-pointer">${b}</button>
+                `).join('')}
+              </div>
+              <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-300">
+                <div>
+                  <div class="text-[10px] text-slate-500">Nomor Virtual Account (${selectedVaBank})</div>
+                  <div class="font-mono font-bold text-sm text-slate-900">${code}</div>
+                </div>
+                <button type="button" data-copy="${code}" class="copy-num-btn px-3 py-1.5 rounded-lg bg-amber-600 text-white font-bold cursor-pointer">Salin VA</button>
+              </div>
+            </div>
+          `;
+        }
+
+        box.querySelectorAll('.copy-num-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const val = this.getAttribute('data-copy');
+            const tmp = document.createElement('textarea');
+            tmp.value = val;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+            showToast('Nomor pembayaran berhasil disalin: ' + val);
+          });
+        });
+
+        box.querySelectorAll('.vabank-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            selectedVaBank = this.getAttribute('data-vabank');
+            renderPaymentInstruction();
+          });
+        });
+      }
+
+      // ===================================================================
+      // RENDERER EKSPOR ULTRA-HD MURNI HTML5 CANVAS (ANTI PECAH & ANTI GEPENG)
+      // ===================================================================
+      function loadImgAsync(src) {
+        return new Promise(resolve => {
+          if (!src) return resolve(null);
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      }
+
+      function drawImageCoverCrisp(ctx, img, dx, dy, dw, dh, zoomPct, posXPct, posYPct) {
+        if (!img || !img.width || !img.height) return;
+        const zoom = (zoomPct || 100) / 100;
+        const px = (posXPct !== undefined ? posXPct : 50) / 100;
+        const py = (posYPct !== undefined ? posYPct : 20) / 100;
+
+        const imgRatio = img.width / img.height;
+        const boxRatio = dw / dh;
+        let sw, sh;
+
+        if (imgRatio > boxRatio) {
+          sh = img.height / zoom;
+          sw = sh * boxRatio;
+        } else {
+          sw = img.width / zoom;
+          sh = sw / boxRatio;
+        }
+
+        const sx = Math.max(0, Math.min(img.width - sw, (img.width - sw) * px));
+        const sy = Math.max(0, Math.min(img.height - sh, (img.height - sh) * py));
+
+        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+
+      async function generateUltraHdPng(scale) {
+        if (currentWorkspaceMode === 'portrait') {
+          const pt = state.portrait;
+          const baseW = 900;
+          const baseH = pt.layout === 'family-landscape' ? 760 : 1080;
+          const c = document.createElement('canvas');
+          c.width = baseW * scale;
+          c.height = baseH * scale;
+          const ctx = c.getContext('2d');
+          ctx.scale(scale, scale);
+
+          // Bingkai luar & latar matboard
+          ctx.fillStyle = pt.matColor;
+          ctx.fillRect(0, 0, baseW, baseH);
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 24;
+          ctx.strokeRect(12, 12, baseW - 24, baseH - 24);
+
+          const pad = 44;
+          const photoAreaH = pt.showPlaque ? baseH - 220 : baseH - pad * 2;
+          const imgs = await Promise.all(pt.photos.map(loadImgAsync));
+
+          const drawSlot = (img, x, y, w, h) => {
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillRect(x, y, w, h);
+            if (img) {
+              drawImageCoverCrisp(ctx, img, x, y, w, h, 100, 50, 25);
+            }
+            ctx.strokeStyle = '#b45309';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(x, y, w, h);
+          };
+
+          const innerW = baseW - pad * 2;
+          if (pt.layout === 'collage-3') {
+            const topH = photoAreaH * 0.54;
+            const botH = photoAreaH * 0.43;
+            drawSlot(imgs[0], pad, pad, innerW, topH);
+            drawSlot(imgs[1], pad, pad + topH + 16, (innerW - 16) / 2, botH);
+            drawSlot(imgs[2], pad + (innerW + 16) / 2, pad + topH + 16, (innerW - 16) / 2, botH);
+          } else if (pt.layout === 'collage-4') {
+            const cellW = (innerW - 16) / 2;
+            const cellH = (photoAreaH - 16) / 2;
+            drawSlot(imgs[0], pad, pad, cellW, cellH);
+            drawSlot(imgs[1], pad + cellW + 16, pad, cellW, cellH);
+            drawSlot(imgs[2], pad, pad + cellH + 16, cellW, cellH);
+            drawSlot(imgs[3], pad + cellW + 16, pad + cellH + 16, cellW, cellH);
+          } else {
+            drawSlot(imgs[0], pad, pad, innerW, photoAreaH);
+          }
+
+          if (pt.showPlaque) {
+            const py = baseH - 155;
+            ctx.fillStyle = '#fef3c7';
+            ctx.fillRect(110, py, baseW - 220, 105);
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(110, py, baseW - 220, 105);
+
+            ctx.fillStyle = '#451a03';
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 28px Georgia, serif';
+            ctx.fillText(pt.title, baseW / 2, py + 40);
+            ctx.font = '600 15px sans-serif';
+            ctx.fillStyle = '#292524';
+            ctx.fillText(pt.names, baseW / 2, py + 68);
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillStyle = '#92400e';
+            ctx.fillText(pt.year.toUpperCase(), baseW / 2, py + 90);
+          }
+
+          return c.toDataURL('image/png', 1.0);
+        }
+
+        // Ekspor Ultra-HD Mode Pohon Silsilah Keluarga
+        const st = state.treeStyle;
+        const genCount = state.generations.length;
+        const maxUnits = Math.max(...state.generations.map(g => g.units.reduce((acc, u) => acc + (u.type === 'couple' ? 2 : 1), 0)), 3);
+
+        const cardW = st.boxW + 24;
+        const cardH = st.boxH + 74;
+        const gapX = state.treeLayout.gapX;
+        const gapY = state.treeLayout.gapY + 24;
+
+        const baseW = Math.max(960, maxUnits * (cardW + gapX) + 160);
+        const baseH = Math.max(760, 210 + genCount * (cardH + gapY));
+
+        const c = document.createElement('canvas');
+        c.width = baseW * scale;
+        c.height = baseH * scale;
+        const ctx = c.getContext('2d');
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = st.bgColor;
+        ctx.fillRect(0, 0, baseW, baseH);
+
+        // Bingkai luar poster
+        ctx.strokeStyle = st.frameColor;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(18, 18, baseW - 36, baseH - 36);
+
+        // Judul Poster
+        ctx.textAlign = 'center';
+        ctx.fillStyle = st.subColor;
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText(state.treeMeta.subtitle.toUpperCase(), baseW / 2, 68);
+
+        ctx.fillStyle = st.titleColor;
+        ctx.font = `bold ${st.titleSize + 4}px Georgia, serif`;
+        ctx.fillText(state.treeMeta.title, baseW / 2, 108);
+
+        const rowCenters = [];
+        for (let g = 0; g < genCount; g++) {
+          const gen = state.generations[g];
+          const yTop = 148 + g * (cardH + gapY);
+          const totalItems = gen.units.reduce((acc, u) => acc + (u.type === 'couple' ? 2 : 1), 0);
+          const rowTotalW = totalItems * cardW + (totalItems - 1) * gapX;
+          let curX = (baseW - rowTotalW) / 2;
+
+          const unitCenters = [];
+          for (let uIdx = 0; uIdx < gen.units.length; uIdx++) {
+            const u = gen.units[uIdx];
+            const members = u.type === 'couple' ? [u.p1, u.p2] : [u.p1];
+            const startUx = curX;
+
+            for (let m = 0; m < members.length; m++) {
+              const p = members[m];
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(curX, yTop, cardW, cardH);
+              ctx.strokeStyle = '#cbd5e1';
+              ctx.lineWidth = 1.5;
+              ctx.strokeRect(curX, yTop, cardW, cardH);
+
+              ctx.fillStyle = st.subColor;
+              ctx.font = 'bold 10px sans-serif';
+              ctx.fillText(p.role.toUpperCase(), curX + cardW / 2, yTop + 18);
+
+              const px = curX + 12;
+              const py = yTop + 26;
+              ctx.fillStyle = '#f1f5f9';
+              ctx.fillRect(px, py, st.boxW, st.boxH);
+
+              const img = await loadImgAsync(p.photo);
+              if (img) {
+                drawImageCoverCrisp(ctx, img, px, py, st.boxW, st.boxH, p.zoom, p.posX, p.posY);
+              }
+              ctx.strokeStyle = st.frameColor;
+              ctx.lineWidth = 3;
+              ctx.strokeRect(px, py, st.boxW, st.boxH);
+
+              ctx.fillStyle = st.nameColor;
+              ctx.font = `bold ${st.nameSize}px sans-serif`;
+              ctx.fillText(p.name, curX + cardW / 2, py + st.boxH + 20);
+
+              ctx.fillStyle = st.subColor;
+              ctx.font = '11px sans-serif';
+              ctx.fillText(p.year, curX + cardW / 2, py + st.boxH + 36);
+
+              curX += cardW + gapX;
+            }
+
+            const endUx = curX - gapX;
+            unitCenters.push({ cx: (startUx + endUx) / 2, top: yTop, bottom: yTop + cardH });
+          }
+          rowCenters.push(unitCenters);
+        }
+
+        // Garis Penghubung Antar Generasi
+        ctx.strokeStyle = st.lineColor;
+        ctx.lineWidth = 2.5;
+        for (let g = 0; g < rowCenters.length - 1; g++) {
+          const parents = rowCenters[g];
+          const children = rowCenters[g + 1];
+          const parentMidX = parents.reduce((a, b) => a + b.cx, 0) / parents.length;
+          const parentBot = parents[0].bottom;
+          const childTop = children[0].top;
+          const midY = (parentBot + childTop) / 2;
+
+          ctx.beginPath();
+          ctx.moveTo(parentMidX, parentBot);
+          ctx.lineTo(parentMidX, midY);
+          const minX = Math.min(parentMidX, ...children.map(ch => ch.cx));
+          const maxX = Math.max(parentMidX, ...children.map(ch => ch.cx));
+          ctx.moveTo(minX, midY);
+          ctx.lineTo(maxX, midY);
+          children.forEach(ch => {
+            ctx.moveTo(ch.cx, midY);
+            ctx.lineTo(ch.cx, ch.top);
+          });
+          ctx.stroke();
+        }
+
+        return c.toDataURL('image/png', 1.0);
+      }
+
+      function updateAdjustLabels() {
+        document.getElementById('lbl-adj-zoom').textContent = document.getElementById('rng-adj-zoom').value + '%';
+        document.getElementById('lbl-adj-x').textContent = document.getElementById('rng-adj-x').value + '%';
+        document.getElementById('lbl-adj-y').textContent = document.getElementById('rng-adj-y').value + '%';
+        const img = document.getElementById('adjust-img-preview');
+        img.style.transform = `scale(${Number(document.getElementById('rng-adj-zoom').value) / 100})`;
+        img.style.objectPosition = `${document.getElementById('rng-adj-x').value}% ${document.getElementById('rng-adj-y').value}%`;
+      }
+
+      // ===================================================================
+      // INISIALISASI SELURUH EVENT LISTENER SAAT DOM SIAP
+      // ===================================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        loadState();
+        renderLandingSlots();
+
+        window.addEventListener('resize', function () {
+          drawLandingSvgLines();
+          drawEditorSvgLines();
+        });
+
+        // Judul Halaman Awal Editable
+        const landingTitleEl = document.getElementById('landing-tree-title');
+        if (landingTitleEl) {
+          landingTitleEl.addEventListener('input', function () {
+            state.landingTitle = this.textContent.trim() || 'Silsilah Keluarga Besar Anda';
+            rebuildGenerationsFromLanding();
+            saveState();
+          });
+        }
+
+        // Pemilih Gaya Halaman Awal
+        document.querySelectorAll('.landing-theme-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            state.theme = this.getAttribute('data-theme');
+            saveState();
+            renderLandingSlots();
+          });
+        });
+
+        // Tombol "Isi Foto Contoh Otomatis"
+        document.getElementById('btn-fill-sample').addEventListener('click', function () {
+          const samples = {
+            kakek: { role: 'Kakek', name: 'H. Ahmad Prawiro', year: '1945 - Sekarang' },
+            nenek: { role: 'Nenek', name: 'Hj. Siti Rahmawati', year: '1949 - Sekarang' },
+            ayah:  { role: 'Ayah', name: 'Ir. Budi Santoso', year: '1972 - Sekarang' },
+            ibu:   { role: 'Ibu', name: 'dr. Ratna Kusuma', year: '1975 - Sekarang' },
+            putra: { role: 'Putra', name: 'Rizky Pratama', year: '1998 - Sekarang' },
+            istri: { role: 'Menantu', name: 'Nadia Putri', year: '1999 - Sekarang' },
+            cucu1: { role: 'Cucu 1', name: 'Alvaro Pratama', year: '2022 - Sekarang' },
+            cucu2: { role: 'Cucu 2', name: 'Aisyah Putri', year: '2024 - Sekarang' },
+            cucu3: { role: 'Cucu 3', name: 'Rayyan Pratama', year: '2026 - Sekarang' }
+          };
+          state.landingTitle = 'Silsilah Keluarga Besar Prawirodirjo';
+          Object.keys(samples).forEach(k => {
+            state.landingSlots[k] = {
+              role: samples[k].role,
+              name: samples[k].name,
+              year: samples[k].year,
+              photo: createSamplePortrait(k)
+            };
+          });
+          rebuildGenerationsFromLanding();
+          saveState();
+          renderLandingSlots();
+          showToast('9 kotak silsilah berhasil diisi foto contoh otomatis!');
+        });
+
+        // Tombol "Kosongkan Semua"
+        document.getElementById('btn-clear-sample').addEventListener('click', function () {
+          state.landingTitle = 'Silsilah Keluarga Besar Anda';
+          state.landingSlots = createEmptyLandingSlots();
+          rebuildGenerationsFromLanding();
+          saveState();
+          renderLandingSlots();
+          showToast('Semua kotak foto berhasil dikosongkan');
+        });
+
+        // Tab Daftar vs Masuk
+        const tabReg = document.getElementById('btn-tab-register');
+        const tabLog = document.getElementById('btn-tab-login');
+        tabReg.addEventListener('click', function () {
+          authTabMode = 'register';
+          document.getElementById('auth-card-heading').textContent = 'Daftar Akun Studio';
+          document.getElementById('btn-auth-submit').textContent = 'Daftar & Buka Studio Silsilah';
+          tabReg.className = 'py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition cursor-pointer';
+          tabLog.className = 'py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        });
+        tabLog.addEventListener('click', function () {
+          authTabMode = 'login';
+          document.getElementById('auth-card-heading').textContent = 'Masuk ke Akun Studio';
+          document.getElementById('btn-auth-submit').textContent = 'Masuk ke Studio Silsilah';
+          tabLog.className = 'py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition cursor-pointer';
+          tabReg.className = 'py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        });
+
+        // Lihat / Sembunyikan Password
+        document.getElementById('btn-toggle-pwd').addEventListener('click', function () {
+          const inp = document.getElementById('input-auth-password');
+          if (inp.type === 'password') {
+            inp.type = 'text';
+            this.textContent = 'Tutup';
+          } else {
+            inp.type = 'password';
+            this.textContent = 'Lihat';
+          }
+        });
+
+        // Submit Form Daftar / Login
+        document.getElementById('main-auth-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const username = document.getElementById('input-auth-username').value.trim();
+          const email = document.getElementById('input-auth-email').value.trim().toLowerCase();
+          const password = document.getElementById('input-auth-password').value;
+          const errBanner = document.getElementById('auth-error-banner');
+          errBanner.classList.add('hidden');
+
+          const users = getUsersDb();
+          if (authTabMode === 'register') {
+            const exists = users.find(u => u.email === email);
+            if (exists) {
+              errBanner.textContent = 'Email sudah terdaftar. Silakan gunakan tab Masuk (Login).';
+              errBanner.classList.remove('hidden');
+              return;
+            }
+            const newUser = { username, email, password, expiresAt: 0 };
+            users.push(newUser);
+            saveUsersDb(users);
+            showToast('Pendaftaran berhasil! Selamat datang, ' + username);
+            enterWorkspace(newUser);
+          } else {
+            const found = users.find(u => u.email === email && u.password === password);
+            if (!found) {
+              errBanner.textContent = 'Email atau password tidak cocok. Silakan periksa kembali atau daftar akun baru.';
+              errBanner.classList.remove('hidden');
+              return;
+            }
+            if (username) found.username = username;
+            saveUsersDb(users);
+            showToast('Berhasil masuk sebagai ' + found.username);
+            enterWorkspace(found);
+          }
+        });
+
+        // Masuk Akun Demo Cepat
+        document.getElementById('btn-demo-login').addEventListener('click', function () {
+          const users = getUsersDb();
+          const demoEmail = 'demo@studiokeluarga.id';
+          let demoUser = users.find(u => u.email === demoEmail);
+          if (!demoUser) {
+            demoUser = { username: 'Pengguna Demo', email: demoEmail, password: 'demo', expiresAt: 0 };
+            users.push(demoUser);
+            saveUsersDb(users);
+          }
+          showToast('Masuk dengan Akun Demo');
+          enterWorkspace(demoUser);
+        });
+
+        // Cek Jika Sudah Login Sebelumnya
+        const existingUser = getActiveUser();
+        if (existingUser) {
+          enterWorkspace(existingUser);
+        }
+
+        // Tombol Keluar (Logout)
+        document.getElementById('btn-logout').addEventListener('click', function () {
+          localStorage.removeItem(STORAGE_SESSION_KEY);
+          document.getElementById('app-workspace').classList.add('hidden');
+          document.getElementById('auth-screen').classList.remove('hidden');
+          renderLandingSlots();
+          showToast('Anda telah keluar dari akun');
+        });
+
+        // Drawer Mobile Editor
+        document.getElementById('btn-mobile-drawer').addEventListener('click', function () {
+          document.getElementById('editor-sidebar').classList.remove('-translate-x-full');
+          document.getElementById('drawer-backdrop').classList.remove('hidden');
+        });
+        document.getElementById('drawer-backdrop').addEventListener('click', function () {
+          document.getElementById('editor-sidebar').classList.add('-translate-x-full');
+          this.classList.add('hidden');
+        });
+
+        // Switch Mode: Pohon Silsilah vs Foto Pribadi & Keluarga Besar
+        document.getElementById('btn-mode-tree').addEventListener('click', function () {
+          currentWorkspaceMode = 'tree';
+          this.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-amber-800 shadow-xs transition cursor-pointer';
+          document.getElementById('btn-mode-portrait').className = 'px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          document.getElementById('sidebar-panel-tree').classList.remove('hidden');
+          document.getElementById('sidebar-panel-portrait').classList.add('hidden');
+          document.getElementById('canvas-tree-wrap').classList.remove('hidden');
+          document.getElementById('canvas-portrait-wrap').classList.add('hidden');
+          requestAnimationFrame(drawEditorSvgLines);
+        });
+
+        document.getElementById('btn-mode-portrait').addEventListener('click', function () {
+          currentWorkspaceMode = 'portrait';
+          this.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-emerald-800 shadow-xs transition cursor-pointer';
+          document.getElementById('btn-mode-tree').className = 'px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          document.getElementById('sidebar-panel-portrait').classList.remove('hidden');
+          document.getElementById('sidebar-panel-tree').classList.add('hidden');
+          document.getElementById('canvas-portrait-wrap').classList.remove('hidden');
+          document.getElementById('canvas-tree-wrap').classList.add('hidden');
+          renderPortraitStudio();
+        });
+
+        // Tab Sidebar Mode Pohon Silsilah
+        document.querySelectorAll('.edtab-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const target = this.getAttribute('data-edtab');
+            document.querySelectorAll('.edtab-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(target).classList.remove('hidden');
+            document.querySelectorAll('.edtab-btn').forEach(b => {
+              const act = b === this;
+              b.className = act
+                ? 'edtab-btn py-2 rounded-lg text-[11px] font-bold bg-white text-amber-800 border border-slate-200 shadow-xs cursor-pointer'
+                : 'edtab-btn py-2 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer';
+            });
+          });
+        });
+
+        // Kontrol Posisi & Jarak
+        document.querySelectorAll('.orient-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            state.treeLayout.orientation = this.getAttribute('data-orient');
+            document.querySelectorAll('.orient-btn').forEach(b => {
+              const act = b === this;
+              b.className = act
+                ? 'orient-btn p-2.5 rounded-xl border-2 border-amber-600 bg-amber-50 font-bold text-amber-900 cursor-pointer'
+                : 'orient-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white font-semibold text-slate-700 cursor-pointer';
+            });
+            saveState();
+            renderEditorGenerations();
+          });
+        });
+
+        document.querySelectorAll('.flow-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            state.treeLayout.unitFlow = this.getAttribute('data-flow');
+            document.querySelectorAll('.flow-btn').forEach(b => {
+              const act = b === this;
+              b.className = act
+                ? 'flow-btn py-2 px-2 rounded-xl border-2 border-amber-600 bg-amber-50 font-bold text-amber-900 cursor-pointer'
+                : 'flow-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white font-semibold text-slate-700 cursor-pointer';
+            });
+            saveState();
+            renderEditorGenerations();
+          });
+        });
+
+        document.querySelectorAll('.align-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            state.treeLayout.unitAlign = this.getAttribute('data-align');
+            document.querySelectorAll('.align-btn').forEach(b => {
+              const act = b === this;
+              b.className = act
+                ? 'align-btn py-2 rounded-xl border-2 border-amber-600 bg-amber-50 font-bold text-amber-900 cursor-pointer'
+                : 'align-btn py-2 rounded-xl border-2 border-slate-200 bg-white font-semibold text-slate-700 cursor-pointer';
+            });
+            saveState();
+            renderEditorGenerations();
+          });
+        });
+
+        document.getElementById('rng-gap-x').addEventListener('input', function () {
+          state.treeLayout.gapX = Number(this.value);
+          document.getElementById('lbl-gap-x').textContent = this.value + 'px';
+          applyEditorCssVars();
+          drawEditorSvgLines();
+          saveState();
+        });
+        document.getElementById('rng-gap-y').addEventListener('input', function () {
+          state.treeLayout.gapY = Number(this.value);
+          document.getElementById('lbl-gap-y').textContent = this.value + 'px';
+          applyEditorCssVars();
+          renderEditorGenerations();
+          saveState();
+        });
+        document.getElementById('rng-couple-gap').addEventListener('input', function () {
+          state.treeLayout.coupleGap = Number(this.value);
+          document.getElementById('lbl-couple-gap').textContent = this.value + 'px';
+          applyEditorCssVars();
+          drawEditorSvgLines();
+          saveState();
+        });
+
+        // 8 Pilihan Bingkai Foto Silsilah
+        const treeFrames = [
+          { id: 'fstyle-classic', label: 'Klasik Emas' },
+          { id: 'fstyle-modern', label: 'Modern Rapi' },
+          { id: 'fstyle-wood', label: 'Kayu Ukir' },
+          { id: 'fstyle-polaroid', label: 'Polaroid' },
+          { id: 'fstyle-circle', label: 'Lingkaran/Oval' },
+          { id: 'fstyle-rounded', label: 'Sudut Lengkung' },
+          { id: 'fstyle-vintage', label: 'Vintage' },
+          { id: 'fstyle-borderless', label: 'Tanpa Bingkai' }
+        ];
+        const tfGrid = document.getElementById('tree-frame-grid');
+        tfGrid.innerHTML = treeFrames.map(f => `
+          <button type="button" data-fstyle="${f.id}" class="fstyle-btn py-2 px-2 rounded-xl border border-slate-300 bg-white hover:bg-amber-50 font-semibold text-[11px] cursor-pointer">${f.label}</button>
+        `).join('');
+        tfGrid.querySelectorAll('.fstyle-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            state.treeStyle.frameStyle = this.getAttribute('data-fstyle');
+            saveState();
+            renderEditorGenerations();
+          });
+        });
+
+        document.getElementById('col-frame').addEventListener('input', function () {
+          state.treeStyle.frameColor = this.value;
+          applyEditorCssVars();
+          saveState();
+        });
+        document.getElementById('rng-box-w').addEventListener('input', function () {
+          state.treeStyle.boxW = Number(this.value);
+          document.getElementById('lbl-box-w').textContent = this.value + 'px';
+          applyEditorCssVars();
+          drawEditorSvgLines();
+          saveState();
+        });
+        document.getElementById('rng-box-h').addEventListener('input', function () {
+          state.treeStyle.boxH = Number(this.value);
+          document.getElementById('lbl-box-h').textContent = this.value + 'px';
+          applyEditorCssVars();
+          drawEditorSvgLines();
+          saveState();
+        });
+        document.querySelectorAll('.ratio-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const val = this.getAttribute('data-ratio');
+            if (val === '140x140') { state.treeStyle.boxW = 140; state.treeStyle.boxH = 140; }
+            if (val === '132x176') { state.treeStyle.boxW = 132; state.treeStyle.boxH = 176; }
+            if (val === '176x132') { state.treeStyle.boxW = 176; state.treeStyle.boxH = 132; }
+            if (val === '124x164-circle') { state.treeStyle.boxW = 124; state.treeStyle.boxH = 164; state.treeStyle.frameStyle = 'fstyle-circle'; }
+            document.getElementById('rng-box-w').value = state.treeStyle.boxW;
+            document.getElementById('rng-box-h').value = state.treeStyle.boxH;
+            document.getElementById('lbl-box-w').textContent = state.treeStyle.boxW + 'px';
+            document.getElementById('lbl-box-h').textContent = state.treeStyle.boxH + 'px';
+            applyEditorCssVars();
+            renderEditorGenerations();
+            saveState();
+          });
+        });
+
+        // Tipografi & Warna Teks
+        document.getElementById('sel-font-family').addEventListener('change', function () {
+          state.treeStyle.fontFamily = this.value;
+          applyEditorCssVars();
+          saveState();
+        });
+        document.getElementById('col-title').addEventListener('input', function () {
+          state.treeStyle.titleColor = this.value;
+          applyEditorCssVars();
+          saveState();
+        });
+        document.getElementById('col-name').addEventListener('input', function () {
+          state.treeStyle.nameColor = this.value;
+          applyEditorCssVars();
+          saveState();
+        });
+        document.getElementById('col-sub').addEventListener('input', function () {
+          state.treeStyle.subColor = this.value;
+          applyEditorCssVars();
+          saveState();
+        });
+        document.getElementById('rng-title-size').addEventListener('input', function () {
+          state.treeStyle.titleSize = Number(this.value);
+          document.getElementById('lbl-title-size').textContent = this.value + 'px';
+          applyEditorCssVars();
+          saveState();
+        });
+        document.getElementById('rng-name-size').addEventListener('input', function () {
+          state.treeStyle.nameSize = Number(this.value);
+          document.getElementById('lbl-name-size').textContent = this.value + 'px';
+          applyEditorCssVars();
+          saveState();
+        });
+
+        // 10 Swatch Latar Belakang & 9 Corak
+        const bgColors = ['#fdfbf7', '#ffffff', '#fef3c7', '#ecfdf5', '#eff6ff', '#fdf2f8', '#f5ebd6', '#1e293b', '#0f172a', '#292524'];
+        const swatchBox = document.getElementById('bg-color-swatches');
+        swatchBox.innerHTML = bgColors.map(c => `
+          <button type="button" data-bgcol="${c}" class="h-7 rounded-lg border border-slate-300 cursor-pointer" style="background-color:${c};"></button>
+        `).join('');
+        swatchBox.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', function () {
+            state.treeStyle.bgColor = this.getAttribute('data-bgcol');
+            document.getElementById('col-bg').value = state.treeStyle.bgColor;
+            applyEditorCssVars();
+            saveState();
+          });
+        });
+        document.getElementById('col-bg').addEventListener('input', function () {
+          state.treeStyle.bgColor = this.value;
+          applyEditorCssVars();
+          saveState();
+        });
+
+        const patterns = [
+          { id: 'pat-none', label: 'Polos' },
+          { id: 'pat-parchment', label: 'Perkamen' },
+          { id: 'pat-batik', label: 'Batik' },
+          { id: 'pat-botanical', label: 'Daun Alam' },
+          { id: 'pat-marble', label: 'Marmer' },
+          { id: 'pat-wood', label: 'Serat Kayu' },
+          { id: 'pat-grid', label: 'Grid' },
+          { id: 'pat-dots', label: 'Polkadot' },
+          { id: 'pat-gradient', label: 'Gradasi' }
+        ];
+        const patGrid = document.getElementById('bg-pattern-grid');
+        patGrid.innerHTML = patterns.map(p => `
+          <button type="button" data-pat="${p.id}" class="py-2 px-1 rounded-xl border border-slate-300 bg-white hover:bg-amber-50 font-semibold text-[11px] cursor-pointer">${p.label}</button>
+        `).join('');
+        patGrid.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', function () {
+            state.treeStyle.pattern = this.getAttribute('data-pat');
+            applyEditorCssVars();
+            saveState();
+          });
+        });
+
+        document.getElementById('rng-pat-opacity').addEventListener('input', function () {
+          state.treeStyle.patternOpacity = Number(this.value);
+          document.getElementById('lbl-pat-opacity').textContent = this.value + '%';
+          applyEditorCssVars();
+          saveState();
+        });
+        document.getElementById('col-line').addEventListener('input', function () {
+          state.treeStyle.lineColor = this.value;
+          applyEditorCssVars();
+          drawEditorSvgLines();
+          saveState();
+        });
+
+        // Tambah Generasi Atas & Bawah
+        document.getElementById('btn-add-gen-top').addEventListener('click', function () {
+          state.generations.unshift({
+            id: 'gen-' + Date.now(),
+            label: 'Generasi Leluhur (Buyut)',
+            units: [{
+              id: 'u-' + Date.now(), type: 'couple',
+              p1: { role: 'Buyut Laki-laki', name: 'Nama Buyut', year: 'Tahun', photo: '', zoom: 100, posX: 50, posY: 20 },
+              p2: { role: 'Buyut Perempuan', name: 'Nama Buyut', year: 'Tahun', photo: '', zoom: 100, posX: 50, posY: 20 }
+            }]
+          });
+          saveState();
+          renderEditorGenerations();
+          showToast('Generasi awal berhasil ditambahkan');
+        });
+        document.getElementById('btn-add-gen-bottom').addEventListener('click', function () {
+          state.generations.push({
+            id: 'gen-' + Date.now(),
+            label: 'Generasi Keturunan Baru',
+            units: [{
+              id: 'u-' + Date.now(), type: 'single',
+              p1: { role: 'Keturunan', name: 'Nama Anggota', year: 'Tahun', photo: '', zoom: 100, posX: 50, posY: 20 }
+            }]
+          });
+          saveState();
+          renderEditorGenerations();
+          showToast('Generasi akhir berhasil ditambahkan');
+        });
+
+        // Edit Judul & Subjudul Poster Silsilah
+        document.getElementById('poster-title').addEventListener('input', function () {
+          state.treeMeta.title = this.textContent.trim();
+          saveState();
+        });
+        document.getElementById('poster-subtitle').addEventListener('input', function () {
+          state.treeMeta.subtitle = this.textContent.trim();
+          saveState();
+        });
+
+        // Kontrol Modal Atur Posisi & Zoom Foto
+        ['rng-adj-zoom', 'rng-adj-x', 'rng-adj-y'].forEach(id => {
+          document.getElementById(id).addEventListener('input', updateAdjustLabels);
+        });
+        document.getElementById('btn-close-adjust').addEventListener('click', function () {
+          document.getElementById('adjust-modal').classList.add('hidden');
+          document.getElementById('adjust-modal').classList.remove('flex');
+        });
+        document.getElementById('btn-save-adjust').addEventListener('click', function () {
+          if (adjustTarget && adjustTarget.mode === 'tree') {
+            const p = state.generations[adjustTarget.g].units[adjustTarget.u][adjustTarget.pk];
+            p.zoom = Number(document.getElementById('rng-adj-zoom').value);
+            p.posX = Number(document.getElementById('rng-adj-x').value);
+            p.posY = Number(document.getElementById('rng-adj-y').value);
+            saveState();
+            renderEditorGenerations();
+          }
+          document.getElementById('adjust-modal').classList.add('hidden');
+          document.getElementById('adjust-modal').classList.remove('flex');
+          showToast('Posisi foto disimpan');
+        });
+
+        // Kontrol Mode 2: Studio Foto Pribadi & Keluarga Besar
+        document.querySelectorAll('.playout-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            state.portrait.layout = this.getAttribute('data-playout');
+            document.querySelectorAll('.playout-btn').forEach(b => {
+              const act = b === this;
+              b.className = act
+                ? 'playout-btn p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 font-bold text-left cursor-pointer'
+                : 'playout-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white font-semibold text-left cursor-pointer';
+            });
+            saveState();
+            renderPortraitStudio();
+          });
+        });
+
+        const luxFrames = [
+          { id: 'lux-royal-gold', label: 'Emas Ukir Keraton' },
+          { id: 'lux-teak-wood', label: 'Kayu Jati Klasik' },
+          { id: 'lux-gallery-black', label: 'Galeri Hitam Doff' },
+          { id: 'lux-gallery-white', label: 'Galeri Putih Bersih' },
+          { id: 'lux-bronze-double', label: 'Lis Ganda Perunggu' },
+          { id: 'lux-imperial-silver', label: 'Perak Imperial' },
+          { id: 'lux-antique-brass', label: 'Kuningan Antik' },
+          { id: 'lux-frameless', label: 'Kanvas Tanpa Tepi' }
+        ];
+        const pfGrid = document.getElementById('portrait-frame-grid');
+        pfGrid.innerHTML = luxFrames.map(f => `
+          <button type="button" data-lux="${f.id}" class="py-2 px-2 rounded-xl border border-slate-300 bg-white hover:bg-emerald-50 font-semibold text-[11px] cursor-pointer">${f.label}</button>
+        `).join('');
+        pfGrid.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', function () {
+            state.portrait.frameClass = this.getAttribute('data-lux');
+            saveState();
+            renderPortraitStudio();
+          });
+        });
+
+        document.getElementById('rng-p-mat').addEventListener('input', function () {
+          state.portrait.matPadding = Number(this.value);
+          document.getElementById('lbl-p-mat').textContent = this.value + 'px';
+          saveState();
+          renderPortraitStudio();
+        });
+        document.getElementById('col-p-mat').addEventListener('input', function () {
+          state.portrait.matColor = this.value;
+          saveState();
+          renderPortraitStudio();
+        });
+        document.getElementById('sel-p-filter').addEventListener('change', function () {
+          state.portrait.filter = this.value;
+          saveState();
+          renderPortraitStudio();
+        });
+        document.getElementById('chk-p-plaque').addEventListener('change', function () {
+          state.portrait.showPlaque = this.checked;
+          saveState();
+          renderPortraitStudio();
+        });
+        document.getElementById('inp-p-title').addEventListener('input', function () {
+          state.portrait.title = this.value;
+          saveState();
+          renderPortraitStudio();
+        });
+        document.getElementById('inp-p-names').addEventListener('input', function () {
+          state.portrait.names = this.value;
+          saveState();
+          renderPortraitStudio();
+        });
+        document.getElementById('inp-p-year').addEventListener('input', function () {
+          state.portrait.year = this.value;
+          saveState();
+          renderPortraitStudio();
+        });
+
+        // Gate Pembayaran & Ekspor Ultra-HD
+        document.getElementById('btn-open-export').addEventListener('click', function () {
+          const user = getActiveUser();
+          if (!user) return;
+          if (isUserSubscriptionActive(user)) {
+            const m = document.getElementById('export-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+          } else {
+            document.getElementById('pay-account-label').textContent = `${user.username} (${user.email})`;
+            renderPaymentInstruction();
+            const pm = document.getElementById('payment-modal');
+            pm.classList.remove('hidden');
+            pm.classList.add('flex');
+          }
+        });
+
+        document.querySelectorAll('.pmethod-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            selectedPayMethod = this.getAttribute('data-pmethod');
+            renderPaymentInstruction();
+          });
+        });
+
+        document.getElementById('btn-close-payment').addEventListener('click', function () {
+          document.getElementById('payment-modal').classList.add('hidden');
+          document.getElementById('payment-modal').classList.remove('flex');
+        });
+
+        document.getElementById('btn-confirm-pay').addEventListener('click', function () {
+          const user = getActiveUser();
+          if (!user) return;
+          const users = getUsersDb();
+          const idx = users.findIndex(u => u.email === user.email);
+          if (idx !== -1) {
+            users[idx].expiresAt = Date.now() + SUBSCRIPTION_MS;
+            saveUsersDb(users);
+          }
+          updateAccountHeaderBadge();
+          document.getElementById('payment-modal').classList.add('hidden');
+          document.getElementById('payment-modal').classList.remove('flex');
+          showToast('Pembayaran berhasil! Akun Anda aktif selama 30 hari.');
+
+          const em = document.getElementById('export-modal');
+          em.classList.remove('hidden');
+          em.classList.add('flex');
+        });
+
+        document.getElementById('btn-close-export').addEventListener('click', function () {
+          document.getElementById('export-modal').classList.add('hidden');
+          document.getElementById('export-modal').classList.remove('flex');
+        });
+
+        document.querySelectorAll('input[name="hd-scale"]').forEach(r => {
+          r.addEventListener('change', function () {
+            const sc = Number(this.value);
+            document.getElementById('lbl-pixel-dim').textContent = `${900 * sc} × ${700 * sc} px`;
+          });
+        });
+
+        document.getElementById('btn-download-png').addEventListener('click', async function () {
+          const sel = document.querySelector('input[name="hd-scale"]:checked');
+          const scale = sel ? Number(sel.value) : 4;
+          showToast('Merender gambar Ultra-HD...');
+          const dataUrl = await generateUltraHdPng(scale);
+          const link = document.createElement('a');
+          link.download = `Bingkai-Keluarga-UltraHD-${scale}x.png`;
+          link.href = dataUrl;
+          link.click();
+          showToast('Gambar Ultra-HD berhasil diunduh!');
+        });
+
+        document.getElementById('btn-print-pdf').addEventListener('click', async function () {
+          const sel = document.querySelector('input[name="hd-scale"]:checked');
+          const scale = sel ? Number(sel.value) : 4;
+          showToast('Menyiapkan halaman cetak resolusi tinggi...');
+          const dataUrl = await generateUltraHdPng(scale);
+          const win = window.open('', '_blank');
+          if (win) {
+            win.document.write(`<!DOCTYPE html><html><head><title>Cetak Bingkai Keluarga</title><style>body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body><img src="${dataUrl}" onload="setTimeout(function(){window.print();},250)"/></body></html>`);
+            win.document.close();
+          } else {
+            window.print();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
